@@ -34,8 +34,41 @@
   margin: var(--espace-2) 0;
 }
 
+.main h1 {
+  margin-bottom: var(--espace-2);
+}
+
 .main section {
   margin-top: var(--espace-6);
+}
+
+.main section h2 {
+  margin-bottom: var(--espace-3);
+}
+
+.liste {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.ligneListe {
+  padding: var(--espace-2) 0;
+  border-bottom: 1px solid var(--border-layout);
+  line-height: 20px;
+}
+
+.ligneListe:last-child {
+  border-bottom: none;
+}
+
+.ligneTexte {
+  line-height: 20px;
+  margin-bottom: var(--espace-2);
+}
+
+.ligneTexte:last-child {
+  margin-bottom: 0;
 }
 
 .main a[target="_blank"] {
@@ -52,6 +85,10 @@
 
 .main a[target="_blank"]:hover {
   background: var(--bg-hover);
+}
+
+.main > p {
+  margin-bottom: var(--espace-4);
 }
 
 .verifier {

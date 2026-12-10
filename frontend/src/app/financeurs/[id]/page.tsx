@@ -41,22 +41,26 @@ export default async function FicheFinanceur({
       </p>
       <section>
         <h2>Critères</h2>
-        <ul>
+        <ul className={styles.liste}>
           {financeur.criteres.map((critere) => (
-            <li key={critere}>{critere}</li>
+            <li key={critere} className={styles.ligneListe}>
+              {critere}
+            </li>
           ))}
         </ul>
       </section>
       <section>
         <h2>Montant et période</h2>
-        <p>{financeur.montant}</p>
-        <p>{financeur.fenetre}</p>
+        <p className={styles.ligneTexte}>{financeur.montant}</p>
+        <p className={styles.ligneTexte}>{financeur.fenetre}</p>
       </section>
       <section>
         <h2>Pièces à fournir</h2>
-        <ul>
+        <ul className={styles.liste}>
           {financeur.pieces.map((piece) => (
-            <li key={piece}>{piece}</li>
+            <li key={piece} className={styles.ligneListe}>
+              {piece}
+            </li>
           ))}
         </ul>
       </section>

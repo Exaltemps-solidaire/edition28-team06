@@ -199,7 +199,34 @@ Le budget initial comptait 23 min/itération (8 codage + 5 publication + 10 tour
   - Déployé (frontend seul reconstruit, l'api n'a pas changé) et vérifié depuis la machine (`curl localhost:8080/` pour la nav, `/suivi` pour les cellules de statut/retour, `/health` et `/sante` sur 8080 et 8081, tous 200). Version 5 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
   - Commité et poussé : `bc3c432`.
 
-## Itération 6 (stabilisation, reportée faute de temps — voir « Capacité ») : Ce qui sera montré au pitch tient sans accroc
+## Itération 6 : Correctif visuel — mise en forme du texte sur la fiche financeur
+
+- **Contexte** : demande du développeur (2026-12-10 17:33) — la mise en forme du texte sur `/financeurs/[id]` est "très moche". 20 minutes annoncées. Visuel uniquement, aucune logique touchée.
+- **Diagnostic** : le reset global (`* { margin:0; padding:0 }`) posé en itération 1 n'a jamais été compensé sur cette fiche — les `<ul>`/`<li>` des critères et pièces gardent leurs puces par défaut mais sans retrait (texte collé au bord), les `<h2>` de section n'ont pas de marge basse (collés au contenu suivant), et les deux `<p>` du bloc "Montant et période" n'ont aucun espace entre eux (texte qui se touche).
+- **Dans le périmètre** : espacer les sections (titre + contenu), restyler les listes de critères/pièces en lignes propres sur les tokens existants (plutôt que des puces par défaut), séparer visuellement montant et fenêtre de dépôt.
+- **Hors périmètre** : toute autre page, tout changement de contenu ou de structure de données.
+- **Critères d'acceptation** (3 au plus) :
+  - Étant donné la fiche d'un financeur, quand on la lit, alors chaque section (titre + liste/texte) a un espacement net, sans élément collé au suivant.
+  - Étant donné la liste des critères ou des pièces à fournir, quand on la lit, alors chaque élément est sur sa propre ligne lisible, sans puce par défaut du navigateur.
+  - Étant donné `npm test` et `verifier-deployabilite.sh`, quand on les relance, alors ils passent toujours (aucune logique touchée).
+- **Codage estimé** : 5 minutes.
+- **Fichiers prévus** : `frontend/src/app/financeurs/[id]/page.module.css`, `frontend/src/app/financeurs/[id]/page.tsx` (classes sur les listes, pas de changement de données).
+- **Tests unitaires prévus** : aucun — pur CSS/markup.
+- **Étapes ajoutées à la démo** : aucune.
+- **Bilan** :
+  - Temps restant annoncé avant le codage : 20 minutes, à 2026-12-10 17:31.
+  - Durée de codage réelle : 1 minute (budget 5 min, aucun dépassement).
+  - Critères d'acceptation : les trois satisfaits — chaque section (titre Poppins + contenu) a désormais un espacement net (`margin-top`/`margin-bottom` sur les tokens) ; les listes de critères et de pièces s'affichent en lignes séparées par un filet (`border-bottom`), sans puce par défaut du navigateur ; `npm test` (8 tests) et `verifier-deployabilite.sh` passent toujours sans borne, aucune logique touchée.
+  - Rien de reporté.
+  - Le harnais n'a rien bloqué. Démo Playwright rejouée contre `localhost:8080` : passante sans modification.
+  - Aucun écart par rapport au plan.
+  - **Modifications** :
+    - `frontend/src/app/financeurs/[id]/page.module.css` — espacement des sections et du titre, listes de critères/pièces en lignes avec filet, espacement entre les paragraphes "Montant et période" (critères 1 et 2).
+    - `frontend/src/app/financeurs/[id]/page.tsx` — classes `liste`/`ligneListe`/`ligneTexte` ajoutées aux éléments existants, aucun changement de contenu ni de structure de données (critères 1 et 2).
+  - Déployé (frontend seul reconstruit) et vérifié depuis la machine (`curl localhost:8080/financeurs/fdva` pour les titres de section, `/health` et `/sante` sur 8080 et 8081, tous 200). Version 6 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
+  - Commité et poussé : _hash à noter après le commit_.
+
+## Itération 7 (stabilisation, reportée faute de temps — voir « Capacité ») : Ce qui sera montré au pitch tient sans accroc
 
 - **Dans le périmètre** : pas de nouvel écran. Corriger ce que les itérations 1 à 5 ont laissé fragile (le 403 sur une URL de fiche à barre oblique finale relevé au bilan de l'itération 2, accessibilité AA de base, lisibilité sur mobile si le temps le permet, `npm test` et `verifier-deployabilite.sh` au vert), republier, signaler.
 - **Hors périmètre** : toute nouvelle fonctionnalité du scénario.
