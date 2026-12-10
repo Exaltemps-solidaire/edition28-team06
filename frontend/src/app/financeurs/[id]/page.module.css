@@ -1,0 +1,28 @@
+.main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.retour {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--rouge-orange);
+}
+
+.score {
+  display: inline-block;
+  background: var(--jaune);
+  color: var(--encre);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.verifier {
+  display: block;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: var(--encre);
+  opacity: 0.75;
+}

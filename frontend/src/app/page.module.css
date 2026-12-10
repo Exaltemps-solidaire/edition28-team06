@@ -67,6 +67,12 @@
   background: #fff;
 }
 
+.lienCarte {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
 .carteEntete {
   display: flex;
   justify-content: space-between;

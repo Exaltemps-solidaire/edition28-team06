@@ -11,4 +11,10 @@ test("Démo : le cas passant", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Phénix" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Fondation de France" })).toBeVisible();
   });
+
+  await test.step("J'ouvre la fiche d'un financeur", async () => {
+    await page.getByRole("heading", { name: "FDVA" }).click();
+    await expect(page.getByRole("heading", { name: "FDVA" })).toBeVisible();
+    await expect(page.getByText("à vérifier sur la source officielle").first()).toBeVisible();
+  });
 });

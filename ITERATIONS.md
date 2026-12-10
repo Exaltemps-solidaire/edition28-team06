@@ -1,7 +1,7 @@
 # Plan d'itérations — Phénix (équipe FNBWTD)
 
 - **Source du plan** : proposé par l'agent (aucun plan d'itérations trouvé dans `passation/cadrage/` ni dans `passation.json`).
-- **Temps restant annoncé** : 60 minutes au total pour le build, à 2026-12-10 16:12 ; reconfirmé à 60 minutes à 2026-12-10 16:33, avant l'itération 1.
+- **Temps restant annoncé** : 60 minutes au total pour le build, à 2026-12-10 16:12 ; reconfirmé à 60 minutes à 2026-12-10 16:33, avant l'itération 1 ; 50 minutes à 2026-12-10 16:48, avant l'itération 2.
 - **Durée d'un tour de test PM Lab** : 10 minutes (valeur par défaut, le développeur ne savait pas).
 - **Validation** : pas encore de mention explicite des cadreurs au moment de démarrer l'itération 1 — le développeur a choisi de coder quand même, à charge pour lui de confronter le plan aux cadreurs ensuite.
 - **Hors périmètre pour cette session** : voir « À venir » en fin de fichier — probablement non atteint dans les 60 minutes.
@@ -70,7 +70,23 @@ Seules les itérations 1 et 2 ajoutent un écran. La 3ᵉ ne fait que stabiliser
 - **Fichiers prévus** : `frontend/src/app/financeurs/[id]/page.tsx` (nouveau), `frontend/src/app/page.tsx` (liens cliquables), `frontend/src/lib/financeurs.ts` (données d'exemple + lookup), `frontend/src/lib/financeurs.test.ts`.
 - **Tests unitaires prévus** : 1, sur `getFinanceurParId` — trouve un financeur existant, renvoie un état géré (`undefined` ou équivalent) pour un identifiant inconnu.
 - **Étapes ajoutées à la démo** : depuis le tableau de bord, cliquer sur le premier financeur, vérifier que la fiche affiche son nom et la mention « à vérifier sur la source officielle ».
-- **Bilan** : _à remplir en fin d'itération_.
+- **Bilan** :
+  - Temps restant annoncé en début d'itération : 50 minutes, à 2026-12-10 16:48. Validation cadreurs toujours absente ; le développeur a redemandé explicitement l'itération 2 (« Parfait, passe à l'itération 2 »), ce qui vaut feu vert du développeur, pas des cadreurs — même écart qu'à l'itération 1, assumé pareillement.
+  - Durée de codage réelle : 1 minute (budget 8 min, aucun dépassement, pas d'alarme déclenchée).
+  - Critères d'acceptation : les trois satisfaits et vérifiés depuis la machine — clic (lien `<a>` généré par Next sans slash finale) ouvre la fiche avec critères/montant/période/pièces ; chaque donnée chiffrée ou datée porte la mention « à vérifier sur la source officielle » ; un identifiant inconnu ne fait planter ni le lookup (test unitaire) ni l'app (404 propre côté nginx, pas d'erreur serveur).
+  - Rien de reporté sur le périmètre prévu.
+  - Le harnais n'a rien bloqué : `npm test` passait (2 nouveaux tests sur `getFinanceurParId`), `verifier-deployabilite.sh` ne signalait aucune borne.
+  - Un écart relevé en vérifiant, sans impact sur le périmètre : une URL avec barre oblique finale (`/financeurs/fdva/`) rend 403 côté nginx (la route statique générée par Next n'a pas d'`index.html` dans le sous-dossier, et `try_files` ne retombe pas sur `=404` pour un répertoire existant sans index). Sans conséquence ici : les liens que l'app génère elle-même n'ont jamais de barre oblique finale (vérifié dans le HTML rendu). Noté pour une itération de stabilisation si quelqu'un saisit l'URL à la main.
+  - **Modifications** :
+    - `frontend/src/lib/financeurs.ts` (nouveau) — données d'exemple enrichies (critères, montant, pièces) et `getFinanceurParId` (critères 1 et 2).
+    - `frontend/src/lib/financeurs.test.ts` (nouveau) — 2 tests unitaires sur le lookup (critère 3).
+    - `frontend/src/app/financeurs/[id]/page.tsx` (nouveau) — fiche financeur, avec état géré pour un id inconnu (critères 1, 2, 3).
+    - `frontend/src/app/financeurs/[id]/page.module.css` (nouveau) — mise en page de la fiche.
+    - `frontend/src/app/page.tsx` — import des données depuis `lib/financeurs`, cartes du tableau de bord cliquables vers la fiche (critère 1).
+    - `frontend/src/app/page.module.css` — style du lien de carte (`.lienCarte`).
+    - `e2e/demo.spec.ts` — étape « J'ouvre la fiche d'un financeur » (hors DoD).
+  - Déployé (frontend seul reconstruit, l'api n'a pas changé) et vérifié depuis la machine (`curl localhost:8080/`, fiche financeur, `/health`, `/sante` sur 8080 et 8081, tous 200 sauf le cas de barre oblique finale ci-dessus). Démo Playwright rejouée contre `localhost:8080` : passante. Version 2 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
+  - Commité et poussé : _en cours_.
 
 ## Itération 3 (stabilisation) : Ce qui sera montré au pitch tient sans accroc
 

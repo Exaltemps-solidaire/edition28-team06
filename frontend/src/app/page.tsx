@@ -1,26 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
+import { FINANCEURS_EXEMPLE } from "@/lib/financeurs";
 import styles from "./page.module.css";
-
-const FINANCEURS_EXEMPLE = [
-  {
-    id: "fondation-de-france",
-    nom: "Fondation de France",
-    score: "À vérifier",
-    fenetre: "Prochaine fenêtre de dépôt : janvier 2027",
-  },
-  {
-    id: "fdva",
-    nom: "FDVA",
-    score: "Bon profil",
-    fenetre: "Prochaine fenêtre de dépôt : mars 2027",
-  },
-  {
-    id: "agence-nationale-du-sport",
-    nom: "Agence nationale du Sport",
-    score: "À approfondir",
-    fenetre: "Prochaine fenêtre de dépôt : à vérifier",
-  },
-];
 
 export default function Home() {
   return (
@@ -48,14 +29,16 @@ export default function Home() {
         <ul className={styles.liste}>
           {FINANCEURS_EXEMPLE.map((financeur) => (
             <li key={financeur.id} className={styles.carte}>
-              <div className={styles.carteEntete}>
-                <h3>{financeur.nom}</h3>
-                <span className={styles.score}>{financeur.score}</span>
-              </div>
-              <p className={styles.fenetre}>{financeur.fenetre}</p>
-              <span className={styles.verifier}>
-                Score et fenêtre de dépôt à vérifier sur la source officielle.
-              </span>
+              <Link href={`/financeurs/${financeur.id}`} className={styles.lienCarte}>
+                <div className={styles.carteEntete}>
+                  <h3>{financeur.nom}</h3>
+                  <span className={styles.score}>{financeur.score}</span>
+                </div>
+                <p className={styles.fenetre}>{financeur.fenetre}</p>
+                <span className={styles.verifier}>
+                  Score et fenêtre de dépôt à vérifier sur la source officielle.
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
