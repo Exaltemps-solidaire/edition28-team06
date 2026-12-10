@@ -7,6 +7,7 @@
 - **Nouvelle demande du développeur (2026-12-10 16:59)**, taillée en itérations 3 (faite) et 4 (ci-dessous) plutôt que codée d'un bloc : (1) lien vers le site officiel du financeur — fait en itération 3 ; (2) un menu avec « suivi des dossiers » et « retours des financeurs » (oui/non) — repris explicitement par le développeur pour l'itération 4 (2026-12-10 17:06) ; (3) un score plus clair par financeur — fait en itération 3.
 - **⚠️ L'itération 4 remplace la stabilisation** initialement prévue à cette place (devenue itération 5, voir plus bas) : le développeur a explicitement demandé d'y mettre les nouveaux écrans plutôt que de stabiliser. À 30 minutes restantes, ce choix consomme probablement tout le temps qui restait pour une itération de filet de sécurité — voir « Capacité ».
 - **Hors périmètre pour cette session** : voir « À venir » en fin de fichier.
+- **Nouvelle demande du développeur (2026-12-10 17:48)** : ajouter des vues alternatives — une vue en tableau et une vue en Kanban (simple). Temps restant confirmé suffisant sans minutage précis (« Tu as le temps, en avant »), même pattern qu'aux itérations 7 et 8. Taillée en deux itérations plutôt que codée d'un bloc (✂️) : itération 9 (vue tableau, sur le tableau de bord des financeurs) et itération 10 (vue Kanban, sur l'écran de suivi). **⚠️ Reprioritisation** : la stabilisation prévue juste après l'itération 8 est repoussée en itération 11 — à valider par le développeur et, pour lui, par les cadreurs, comme pour les reprioritisations précédentes.
 
 ## Capacité
 
@@ -285,7 +286,40 @@ Le budget initial comptait 23 min/itération (8 codage + 5 publication + 10 tour
   - Déployé (frontend seul reconstruit) et vérifié depuis la machine : `/` et `/health` répondent, `/financeurs/fdva` affiche des champs `inputListe` (listes éditables). Démo Playwright rejouée contre `localhost:8080` : passante. Version 8 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
   - Commité et poussé : `9b9b24e`.
 
-## Itération 9 (stabilisation, reportée faute de temps — voir « Capacité ») : Ce qui sera montré au pitch tient sans accroc
+## Itération 9 : Vue en tableau pour le tableau de bord des financeurs
+
+- **Contexte** : demande du développeur (2026-12-10 17:48) — « vue en tableau, vue en Kanban (simple) ». Les deux vues touchent deux écrans différents avec chacune sa propre bascule d'affichage : trop gros pour une seule itération (✂️), découpé en itération 9 (tableau, ci-dessous) et itération 10 (Kanban, voir plus bas).
+- **❓ Écran choisi pour la vue tableau** : la demande ne précise pas sur quel écran. Je retiens le tableau de bord des financeurs (`/`) : ses champs (nom, étoiles, montant, fenêtre) sont homogènes et se comparent naturellement en colonnes, contrairement au suivi des dossiers qui n'a que 2 champs variables (mieux servi par des colonnes de statut, voir itération 10 ❓ symétrique). À confirmer par le développeur avant le codage ; je code cette hypothèse faute d'objection d'ici là, vu le feu vert « en avant ».
+- **Dans le périmètre** : sur `/`, ajouter une bascule « Cartes / Tableau » (état local, pas persisté). La vue tableau affiche une ligne par financeur avec les colonnes Nom, Étoiles, Montant, Fenêtre de dépôt ; cliquer une ligne ouvre la fiche du financeur, comme une carte aujourd'hui.
+- **Hors périmètre** : tri ou filtre des colonnes ; édition inline depuis le tableau (l'édition reste sur la fiche, itération 8) ; vue tableau sur l'écran de suivi ; persistance de la préférence de vue entre rechargements.
+- **Critères d'acceptation** (3 au plus) :
+  - Étant donné le tableau de bord, quand on bascule sur « Vue tableau », alors chaque financeur apparaît sur une ligne avec nom, étoiles, montant et fenêtre de dépôt, et cliquer la ligne ouvre sa fiche.
+  - Étant donné la vue tableau affichée, quand on rebascule sur « Vue cartes », alors l'affichage redevient identique à celui d'aujourd'hui (aucune régression visuelle).
+  - Étant donné `npm test` et `verifier-deployabilite.sh`, quand on les relance après ce changement, alors ils passent toujours.
+- **Hypothèse de l'équipe couverte** : aucune — nouvelle demande du développeur, pas une étape du scénario PRD.
+- **Codage estimé** : 8 minutes.
+- **Fichiers prévus** : `frontend/src/app/page.tsx` (composant client, état de bascule, rendu conditionnel cartes/tableau), `frontend/src/app/page.module.css` (styles du tableau, sur les tokens posés en itération 5).
+- **Tests unitaires prévus** : aucun nouveau a priori — bascule d'affichage pur, aucune logique métier nouvelle (pas de tri, pas de calcul).
+- **Étapes ajoutées à la démo** : bascule vers la vue tableau depuis le tableau de bord, vérification qu'une ligne de financeur y est visible.
+- **Bilan** : _à remplir en fin d'itération_.
+
+## Itération 10 : Vue en Kanban (simple) pour le suivi des dossiers
+
+- **❓ Écran choisi pour la vue Kanban** : symétrique à l'itération 9 — le suivi des dossiers (`/suivi`) a déjà un champ « statut d'envoi » à 3 valeurs (itération 4), qui se prête nativement à des colonnes Kanban. À confirmer par le développeur avant le codage, même réserve qu'en itération 9.
+- **Dans le périmètre** : sur `/suivi`, ajouter une bascule « Liste / Kanban » (état local, pas persisté). La vue Kanban affiche 3 colonnes, une par statut d'envoi (Envoyé / En attente / Pas encore envoyé) ; chaque carte montre le nom du financeur et son retour (même badge coloré qu'aujourd'hui) ainsi que la liste déroulante de statut déjà existante (itération 7) ; changer le statut d'une carte la déplace aussitôt dans la colonne correspondante, en réutilisant l'état React déjà en mémoire.
+- **Hors périmètre** : glisser-déposer une carte entre colonnes (« simple » = pas de drag-and-drop, on change le statut via la liste déroulante existante) ; réordonnancement des cartes dans une colonne ; colonnes personnalisables ; persistance de la préférence de vue entre rechargements.
+- **Critères d'acceptation** (3 au plus) :
+  - Étant donné l'écran de suivi, quand on bascule sur « Vue Kanban », alors chaque dossier apparaît dans la colonne correspondant à son statut d'envoi actuel.
+  - Étant donné une carte en vue Kanban, quand on change son statut via la liste déroulante, alors elle passe immédiatement dans la colonne du nouveau statut.
+  - Étant donné `npm test` et `verifier-deployabilite.sh`, quand on les relance après ce changement, alors ils passent toujours.
+- **Hypothèse de l'équipe couverte** : aucune — nouvelle demande du développeur, pas une étape du scénario PRD.
+- **Codage estimé** : 8 minutes.
+- **Fichiers prévus** : `frontend/src/app/suivi/page.tsx` (bascule, regroupement des dossiers par statut), `frontend/src/app/suivi/page.module.css` (colonnes Kanban, sur les tokens existants).
+- **Tests unitaires prévus** : aucun nouveau a priori (regroupement pur d'affichage sur une donnée déjà testée) ; si le regroupement devient une fonction isolée non triviale (ex. `grouperParStatut`), un test dédié sera ajouté en cours de codage plutôt que forcé a priori.
+- **Étapes ajoutées à la démo** : bascule vers la vue Kanban depuis le suivi, vérification qu'un dossier apparaît dans la bonne colonne.
+- **Bilan** : _à remplir en fin d'itération_.
+
+## Itération 11 (stabilisation, reportée faute de temps — voir « Capacité ») : Ce qui sera montré au pitch tient sans accroc
 
 - **Dans le périmètre** : pas de nouvel écran. Corriger ce que les itérations 1 à 5 ont laissé fragile (le 403 sur une URL de fiche à barre oblique finale relevé au bilan de l'itération 2, accessibilité AA de base, lisibilité sur mobile si le temps le permet, `npm test` et `verifier-deployabilite.sh` au vert), republier, signaler.
 - **Hors périmètre** : toute nouvelle fonctionnalité du scénario.
