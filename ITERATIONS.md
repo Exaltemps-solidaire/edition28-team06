@@ -129,7 +129,7 @@ Conséquence du découpage : seule une partie de la nouvelle demande tient dans 
     - `frontend/src/app/financeurs/[id]/page.tsx` — fiche : étoiles, lien « Site officiel » (critères 1 et 2).
     - `e2e/demo.spec.ts` — étape « Je vois son score en étoiles et son site officiel » (hors DoD).
   - Déployé (frontend seul reconstruit, l'api n'a pas changé) et vérifié depuis la machine (`curl localhost:8080/` et fiche financeur pour les étoiles et le lien, `/health` et `/sante` sur 8080 et 8081, tous 200). Démo Playwright rejouée contre `localhost:8080` : passante. Version 3 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
-  - Commité et poussé : _en cours_.
+  - Commité et poussé : `9653704`.
 
 ## Itération 4 (stabilisation) : Ce qui sera montré au pitch tient sans accroc
 
