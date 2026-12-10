@@ -33,7 +33,27 @@ Seules les itérations 1 et 2 ajoutent un écran. La 3ᵉ ne fait que stabiliser
 - **Fichiers prévus** : `frontend/src/app/page.tsx`, `frontend/src/app/globals.css`, `frontend/public/logo.png` (copié depuis `passation/contexte/logo.png`, jamais depuis `documents-association/`), `.env.example`, `DEPLOIEMENT.md`.
 - **Tests unitaires prévus** : aucun — itération d'affichage pur (données en dur, pas de logique métier, « pas de test sur du balisage pur »).
 - **Étapes ajoutées à la démo** (`e2e/demo.spec.ts`) : ouvrir l'URL publique, vérifier la présence du titre « Phénix » et d'au moins un financeur d'exemple.
-- **Bilan** : _à remplir en fin d'itération (durée de codage réelle, dépassement éventuel, fait, reporté, modifications fichier par fichier)_.
+- **Bilan** :
+  - Durée de codage réelle : 2 minutes (budget 8 min, aucun dépassement).
+  - Critères d'acceptation : les deux premiers satisfaits et vérifiés depuis la machine (`curl localhost:8080/` et contenu de la page). Le troisième (`$URL_PUBLIQUE/health` et `/sante` depuis le navigateur du développeur) n'est pas vérifiable depuis la machine par construction (URL publique injoignable d'ici) — à confirmer par le développeur dans son navigateur, sans bloquer le signal.
+  - Rien de reporté sur le périmètre prévu.
+  - Le harnais n'a rien bloqué : `npm test` passait, `verifier-deployabilite.sh` ne signalait aucune borne avant le signal.
+  - Deux écarts au plan initial, nécessaires pour déployer :
+    - Les `Dockerfile` (`api/`, `frontend/`) utilisaient des noms d'image courts (`node:24-alpine`, `nginx:1.27-alpine`) ; qualifiés en `docker.io/library/...` comme l'exige le `/CLAUDE.md` du serveur.
+    - `podman-compose.yml` n'existait pas encore à la racine de l'app : écrit selon la recette du serveur (réseau `core-network`, images `localhost:5000/team06/...`, ports 8080/8081).
+  - **Modifications** :
+    - `frontend/src/app/page.tsx` — tableau de bord des financeurs avec 3 financeurs d'exemple codés en dur (critère 2).
+    - `frontend/src/app/page.module.css` — mise en page du tableau de bord (critère 1).
+    - `frontend/src/app/globals.css` — variables de couleur de la charte Phénix, suppression du mode sombre automatique (critère 1).
+    - `frontend/src/app/layout.tsx` — titre, description et langue `fr` (critère 1).
+    - `frontend/public/logo.png` — logo copié depuis `passation/contexte/logo.png` (critère 1).
+    - `.env.example` — variable `PORT` documentée (contrat de déployabilité).
+    - `DEPLOIEMENT.md` — page de déploiement pour la Forge (contrat de déployabilité).
+    - `podman-compose.yml` (nouveau) — services `frontend` (8080) et `api` (8081) sur `core-network`.
+    - `api/Dockerfile`, `frontend/Dockerfile` — images de base qualifiées `docker.io/library/...`.
+    - `e2e/demo.spec.ts` — étape « Je vois le tableau de bord des financeurs de Phénix » (hors DoD).
+  - Déployé et vérifié depuis la machine (`curl localhost:8080/`, `/health`, `/sante`, et `localhost:8081/health`, `/sante`, tous 200). Version 1 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
+  - Commité et poussé : `46d09c4`.
 
 ## Itération 2 : On ouvre la fiche d'un financeur depuis le tableau de bord
 
