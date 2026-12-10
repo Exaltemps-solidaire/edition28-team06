@@ -86,7 +86,7 @@ Seules les itérations 1 et 2 ajoutent un écran. La 3ᵉ ne fait que stabiliser
     - `frontend/src/app/page.module.css` — style du lien de carte (`.lienCarte`).
     - `e2e/demo.spec.ts` — étape « J'ouvre la fiche d'un financeur » (hors DoD).
   - Déployé (frontend seul reconstruit, l'api n'a pas changé) et vérifié depuis la machine (`curl localhost:8080/`, fiche financeur, `/health`, `/sante` sur 8080 et 8081, tous 200 sauf le cas de barre oblique finale ci-dessus). Démo Playwright rejouée contre `localhost:8080` : passante. Version 2 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
-  - Commité et poussé : _en cours_.
+  - Commité et poussé : `8ecdb6b`.
 
 ## Itération 3 (stabilisation) : Ce qui sera montré au pitch tient sans accroc
 
