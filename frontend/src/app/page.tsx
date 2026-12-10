@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FINANCEURS_EXEMPLE } from "@/lib/financeurs";
+import { FINANCEURS_EXEMPLE, renduEtoiles } from "@/lib/financeurs";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -32,11 +32,13 @@ export default function Home() {
               <Link href={`/financeurs/${financeur.id}`} className={styles.lienCarte}>
                 <div className={styles.carteEntete}>
                   <h3>{financeur.nom}</h3>
-                  <span className={styles.score}>{financeur.score}</span>
+                  <span className={styles.score} aria-label={`${financeur.etoiles} étoiles sur 5`}>
+                    {renduEtoiles(financeur.etoiles)}
+                  </span>
                 </div>
                 <p className={styles.fenetre}>{financeur.fenetre}</p>
                 <span className={styles.verifier}>
-                  Score et fenêtre de dépôt à vérifier sur la source officielle.
+                  Score indicatif et fenêtre de dépôt à vérifier sur la source officielle.
                 </span>
               </Link>
             </li>

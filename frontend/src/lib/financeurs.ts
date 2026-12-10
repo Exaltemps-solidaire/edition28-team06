@@ -1,7 +1,8 @@
 export type Financeur = {
   id: string;
   nom: string;
-  score: string;
+  etoiles: number;
+  siteWeb: string;
   fenetre: string;
   montant: string;
   criteres: string[];
@@ -12,7 +13,8 @@ export const FINANCEURS_EXEMPLE: Financeur[] = [
   {
     id: "fondation-de-france",
     nom: "Fondation de France",
-    score: "À vérifier",
+    etoiles: 3,
+    siteWeb: "https://www.fondationdefrance.org",
     fenetre: "Prochaine fenêtre de dépôt : janvier 2027",
     montant: "Montant indicatif : jusqu'à 10 000 €",
     criteres: [
@@ -24,7 +26,8 @@ export const FINANCEURS_EXEMPLE: Financeur[] = [
   {
     id: "fdva",
     nom: "FDVA",
-    score: "Bon profil",
+    etoiles: 4,
+    siteWeb: "https://www.associations.gouv.fr/le-fdva.html",
     fenetre: "Prochaine fenêtre de dépôt : mars 2027",
     montant: "Montant indicatif : jusqu'à 5 000 €",
     criteres: ["Association loi 1901", "Au moins un an d'existence"],
@@ -33,7 +36,8 @@ export const FINANCEURS_EXEMPLE: Financeur[] = [
   {
     id: "agence-nationale-du-sport",
     nom: "Agence nationale du Sport",
-    score: "À approfondir",
+    etoiles: 2,
+    siteWeb: "https://www.agencedusport.fr",
     fenetre: "Prochaine fenêtre de dépôt : à vérifier",
     montant: "Montant indicatif : à vérifier",
     criteres: ["Projet sportif pour sportifs en situation de handicap"],
@@ -43,4 +47,11 @@ export const FINANCEURS_EXEMPLE: Financeur[] = [
 
 export function getFinanceurParId(id: string): Financeur | undefined {
   return FINANCEURS_EXEMPLE.find((financeur) => financeur.id === id);
+}
+
+const NB_ETOILES = 5;
+
+export function renduEtoiles(score: number): string {
+  const pleines = Math.min(NB_ETOILES, Math.max(0, Math.round(score)));
+  return "★".repeat(pleines) + "☆".repeat(NB_ETOILES - pleines);
 }

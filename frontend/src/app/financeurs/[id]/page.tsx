@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FINANCEURS_EXEMPLE, getFinanceurParId } from "@/lib/financeurs";
+import { FINANCEURS_EXEMPLE, getFinanceurParId, renduEtoiles } from "@/lib/financeurs";
 import styles from "./page.module.css";
 
 export function generateStaticParams() {
@@ -31,7 +31,14 @@ export default async function FicheFinanceur({
         ← Retour au tableau de bord
       </Link>
       <h1>{financeur.nom}</h1>
-      <p className={styles.score}>{financeur.score}</p>
+      <p className={styles.score} aria-label={`${financeur.etoiles} étoiles sur 5`}>
+        {renduEtoiles(financeur.etoiles)}
+      </p>
+      <p>
+        <a href={financeur.siteWeb} target="_blank" rel="noopener noreferrer">
+          Site officiel
+        </a>
+      </p>
       <section>
         <h2>Critères</h2>
         <ul>
@@ -54,7 +61,8 @@ export default async function FicheFinanceur({
         </ul>
       </section>
       <span className={styles.verifier}>
-        Toutes ces informations sont des exemples à vérifier sur la source officielle.
+        Score indicatif et toutes ces informations sont des exemples à vérifier sur la source
+        officielle.
       </span>
     </main>
   );
