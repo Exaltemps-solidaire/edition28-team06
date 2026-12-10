@@ -11,10 +11,37 @@
 .entete {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1rem;
   width: 100%;
   max-width: 960px;
   padding: 1.5rem 1.5rem 1rem;
+}
+
+.nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.navLien,
+.navLienActif {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: bold;
+  color: var(--encre);
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+
+.navLien:hover,
+.navLien:focus-visible {
+  border-color: var(--orange);
+}
+
+.navLienActif {
+  border-color: var(--rouge-orange);
+  background: var(--jaune);
 }
 
 .logo {

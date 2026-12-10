@@ -1,0 +1,59 @@
+.main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.navLien,
+.navLienActif {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: bold;
+  color: var(--encre);
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+
+.navLien:hover,
+.navLien:focus-visible {
+  border-color: var(--orange);
+}
+
+.navLienActif {
+  border-color: var(--rouge-orange);
+  background: var(--jaune);
+}
+
+.sousTitre {
+  margin-bottom: 1.5rem;
+}
+
+.liste {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  list-style: none;
+}
+
+.carte {
+  border: 1px solid #e6d9b8;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+}
+
+.retourOui {
+  color: #1a7f3c;
+  font-weight: bold;
+}
+
+.retourAutre {
+  color: var(--rouge-orange);
+  font-weight: bold;
+}

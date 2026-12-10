@@ -19,6 +19,14 @@ export default function Home() {
           <h1>Phénix</h1>
           <span className={styles.slogan}>Phénix, déploie tes ailes !</span>
         </div>
+        <nav className={styles.nav} aria-label="Navigation principale">
+          <Link href="/" className={styles.navLienActif} aria-current="page">
+            Tableau de bord
+          </Link>
+          <Link href="/suivi" className={styles.navLien}>
+            Suivi des dossiers
+          </Link>
+        </nav>
       </header>
       <main className={styles.main}>
         <h2>Les financeurs</h2>

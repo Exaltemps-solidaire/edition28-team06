@@ -1,20 +1,19 @@
 # Plan d'itérations — Phénix (équipe FNBWTD)
 
 - **Source du plan** : proposé par l'agent (aucun plan d'itérations trouvé dans `passation/cadrage/` ni dans `passation.json`).
-- **Temps restant annoncé** : 60 minutes au total pour le build, à 2026-12-10 16:12 ; reconfirmé à 60 minutes à 2026-12-10 16:33, avant l'itération 1 ; 50 minutes à 2026-12-10 16:48, avant l'itération 2 ; 40 minutes à 2026-12-10 16:59, avant la planification de l'itération 3.
+- **Temps restant annoncé** : 60 minutes au total pour le build, à 2026-12-10 16:12 ; reconfirmé à 60 minutes à 2026-12-10 16:33, avant l'itération 1 ; 50 minutes à 2026-12-10 16:48, avant l'itération 2 ; 40 minutes à 2026-12-10 16:59, avant la planification de l'itération 3 ; 30 minutes à 2026-12-10 17:06, avant la planification de l'itération 4.
 - **Durée d'un tour de test PM Lab** : 10 minutes (valeur par défaut, le développeur ne savait pas).
-- **Validation** : pas encore de mention explicite des cadreurs au moment de démarrer les itérations 1 et 2 — le développeur a choisi de coder quand même, à charge pour lui de confronter le plan aux cadreurs ensuite. Vaut aussi pour la planification ci-dessous : à faire valider avant de coder l'itération 3.
-- **Nouvelle demande du développeur (2026-12-10 16:59)**, à tailler en itérations plutôt qu'à coder d'un bloc : (1) lien vers le site officiel du financeur, (2) un menu avec deux écrans « suivi des dossiers » et « retours des financeurs » (oui/non), (3) un score plus clair par financeur (étoiles ou note). Détail du découpage ci-dessous.
-- **Hors périmètre pour cette session** : voir « À venir » en fin de fichier — le rythme réel (≈10 min par itération au lieu des 23 budgétées) a dégagé de la marge, mais pas assez pour les deux nouveaux écrans de menu dans les 40 minutes restantes.
+- **Validation** : pas encore de mention explicite des cadreurs au moment de démarrer les itérations 1, 2 et 3 — le développeur a choisi de coder quand même, à charge pour lui de confronter le plan aux cadreurs ensuite. Vaut aussi pour la planification ci-dessous : à faire valider avant de coder l'itération 4.
+- **Nouvelle demande du développeur (2026-12-10 16:59)**, taillée en itérations 3 (faite) et 4 (ci-dessous) plutôt que codée d'un bloc : (1) lien vers le site officiel du financeur — fait en itération 3 ; (2) un menu avec « suivi des dossiers » et « retours des financeurs » (oui/non) — repris explicitement par le développeur pour l'itération 4 (2026-12-10 17:06) ; (3) un score plus clair par financeur — fait en itération 3.
+- **⚠️ L'itération 4 remplace la stabilisation** initialement prévue à cette place (devenue itération 5, voir plus bas) : le développeur a explicitement demandé d'y mettre les nouveaux écrans plutôt que de stabiliser. À 30 minutes restantes, ce choix consomme probablement tout le temps qui restait pour une itération de filet de sécurité — voir « Capacité ».
+- **Hors périmètre pour cette session** : voir « À venir » en fin de fichier.
 
 ## Capacité
 
-Le budget initial comptait 23 min/itération (8 codage + 5 publication + 10 tour de test) ; en pratique, les itérations 1 et 2 ont codé en 1 à 2 minutes chacune, donc le cycle réel tourne plutôt autour de 10 minutes. Je garde 23 min comme hypothèse prudente pour la suite, celle qui engage le moins le temps du développeur :
+Le budget initial comptait 23 min/itération (8 codage + 5 publication + 10 tour de test) ; en pratique, les itérations 1 à 3 ont codé en 1 à 2 minutes chacune, donc le cycle réel tourne plutôt autour de 10 minutes. Je garde 23 min comme hypothèse prudente pour la suite, celle qui engage le moins le temps du développeur :
 
-- Itération 3 (nouvelle, cette demande) : ≈23 min → cumulé 23 sur les 40 restantes, reste 17.
-- Il reste alors 17 minutes : pas assez pour un cycle complet avec tour de test. L'itération 4 reprend donc le rôle de **stabilisation** déjà prévu (anciennement « itération 3 » avant cette replanification) : pas de nouvel écran, on fiabilise ce qui est publié, on republie, on signale, sans attendre de tour de test formel avant le pitch.
-
-Conséquence du découpage : seule une partie de la nouvelle demande tient dans l'itération 3 (voir ⚠️ et ✂️ plus bas). Le menu « suivi des dossiers / retours des financeurs » sort du périmètre de cette session et repart en tête de la liste « À venir », à coder lors d'un prochain build si le temps du hackathon est prolongé.
+- Itération 4 (nouvelle, cette demande) : ≈23 min → cumulé 23 sur les 30 restantes, reste 7.
+- Il reste alors 7 minutes : pas assez pour un cinquième cycle complet, ni même pour un tour de test PM Lab (qui coûte déjà 10 minutes à lui seul). **Conséquence directe du choix du développeur** : l'itération 5 (stabilisation), déjà détaillée plus bas, n'a presque aucune chance de tenir dans cette session — je la garde écrite au cas où il reste du temps en pratique (le rythme réel est meilleur que le budget), mais ce n'est plus à compter dessus pour le pitch. Si l'itération 4 dépasse son budget de codage, il restera encore moins de marge : à surveiller de près à 8 minutes.
 
 ## Itération 1 : Le squelette Phénix est en ligne, à ses couleurs, avec l'écran du tableau de bord en données d'exemple
 
@@ -131,26 +130,62 @@ Conséquence du découpage : seule une partie de la nouvelle demande tient dans 
   - Déployé (frontend seul reconstruit, l'api n'a pas changé) et vérifié depuis la machine (`curl localhost:8080/` et fiche financeur pour les étoiles et le lien, `/health` et `/sante` sur 8080 et 8081, tous 200). Démo Playwright rejouée contre `localhost:8080` : passante. Version 3 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
   - Commité et poussé : `9653704`.
 
-## Itération 4 (stabilisation) : Ce qui sera montré au pitch tient sans accroc
+## Itération 4 : Suivi des dossiers — statut d'envoi et retour de chaque financeur
 
-- **Dans le périmètre** : pas de nouvel écran. Corriger ce que les itérations 1, 2 et 3 ont laissé fragile (le 403 sur une URL de fiche à barre oblique finale relevé au bilan de l'itération 2, accessibilité AA de base, lisibilité sur mobile si le temps le permet, `npm test` et `verifier-deployabilite.sh` au vert), republier, signaler.
+- **✂️ Découpage retenu** : la demande du développeur parlait de « menu » + deux écrans (« suivi des dossiers » et « retours des financeurs »). Je les fusionne en **un seul écran nouveau** (une liste par financeur avec son statut d'envoi et son retour côte à côte) plutôt que deux écrans séparés : un statut d'envoi et un retour, pour un même dossier, se lisent ensemble, et deux écrans nouveaux dépasseraient la règle de taille (« un seul écran nouveau au plus ») alors qu'un seul n'est pas loin de la limite.
+- **Correction en cours de codage** : le plan initial ne prévoyait qu'un simple lien dans l'en-tête (pattern de l'itération 2). Le développeur a explicitement demandé une vraie navigation (« Lance l'itération 4 en faisant le menu. Pense au design : conforme à la charte Phénix, moderne, accessible »). Remplacé par un composant `<nav aria-label="Navigation principale">` avec deux liens (« Tableau de bord », « Suivi des dossiers »), dupliqué sur les deux écrans, état actif marqué par `aria-current="page"` et un style distinct (fond `--jaune`, bordure `--rouge-orange`), affordance clavier `:focus-visible` en `--orange`. Ceci couvre par anticipation l'item 4 de « À venir » (barre de navigation) — retiré de la liste ci-dessous.
+- **Dans le périmètre** :
+  - Un écran `/suivi` listant chaque financeur suivi avec deux informations : le statut d'envoi du dossier (« Envoyé » / « En attente » / « Pas encore envoyé ») et le retour obtenu (« Oui » / « Non » / « En attente de retour »), en lecture seule, données d'exemple codées en dur.
+  - Une navigation (`<nav>`) accessible et aux couleurs de Phénix, présente sur le tableau de bord et sur l'écran `/suivi`, reliant les deux.
+  - Distinction visuelle claire entre un retour « oui » et un retour « non » ou « en attente » (couleur/icône, pas seulement le texte).
+- **Hors périmètre** : modifier un statut ou un retour (lecture seule) ; rétroplanning ou rappel de fenêtre de dépôt dans cet écran (déjà sur la fiche financeur) ; une barre de navigation persistante sur tous les écrans ; données réelles de dossiers.
+- **Critères d'acceptation** (3 au plus) :
+  - Étant donné le tableau de bord, quand on clique sur « Suivi des dossiers », alors on arrive sur un écran qui liste chaque financeur avec son statut d'envoi et son retour.
+  - Étant donné un retour « non » ou « en attente », quand on lit l'écran, alors il est visuellement distinct d'un retour « oui » (pas seulement un mot dans une phrase).
+  - Étant donné un statut ou un retour mal formé dans les données, quand l'écran l'affiche, alors un libellé par défaut lisible s'affiche, jamais un plantage — vérifié par un test unitaire.
+- **Hypothèse de l'équipe couverte** : aucune (hypothèses non produites par l'équipe) — reprend et fusionne les points « Suivi du dossier » et « retours des financeurs » de la demande du développeur et de « À venir ».
+- **Codage estimé** : 9 minutes — au-dessus des 8 minutes des itérations précédentes, car c'est un écran entièrement nouveau avec sa propre donnée d'exemple, pas une retouche d'écran existant. ⚠️ Avec seulement 7 minutes de marge ensuite (voir « Capacité »), un dépassement ici laisse l'application sans filet avant le pitch — à surveiller à l'alarme de 8 minutes plus strictement que d'habitude.
+- **Fichiers prévus** : `frontend/src/lib/suivi.ts` (nouveau : données d'exemple + fonctions de libellé), `frontend/src/lib/suivi.test.ts` (nouveau), `frontend/src/app/suivi/page.tsx` (nouveau), `frontend/src/app/suivi/page.module.css` (nouveau), `frontend/src/app/page.tsx` (ajout de la nav dans l'en-tête), `frontend/src/app/page.module.css` (style de la nav) — 6 fichiers, au-dessus du repère « environ 5 », acceptable car un seul écran existant est touché.
+- **Tests unitaires prévus** : 1 à 2, sur la fonction qui transforme un statut/retour en libellé affichable — cas valides et cas par défaut pour une valeur inconnue (même logique que `getFinanceurParId` à l'itération 2 : ne jamais planter sur une donnée inattendue).
+- **Étapes ajoutées à la démo** : depuis le tableau de bord, cliquer « Suivi des dossiers », vérifier qu'au moins un retour « oui » et un retour « non »/« en attente » sont visibles et distincts.
+- **Bilan** :
+  - Temps restant annoncé avant le codage : 30 minutes, confirmé à 2026-12-10 17:06 au moment de planifier. Validation cadreurs toujours absente ; le développeur a explicitement redemandé cette itération puis corrigé le design en cours de route (« Lance l'itération 4 en faisant le menu... ») — même pattern d'assentiment du développeur qu'aux itérations 1 à 3.
+  - Durée de codage réelle : 2 minutes (budget 9 min, aucun dépassement, pas d'alarme déclenchée).
+  - **Écart notable, imposé par le développeur en cours de codage** : le plan prévoyait un simple lien dans l'en-tête (pattern itération 2). Le développeur a explicitement demandé un vrai menu, conforme à la charte, moderne et accessible. Remplacé par une navigation `<nav aria-label="Navigation principale">` sur les deux écrans, avec `aria-current="page"` sur le lien actif, fond `--jaune` / bordure `--rouge-orange` pour l'état actif, état `:focus-visible` en `--orange` pour le clavier, texte toujours en `--encre` (contraste) plutôt qu'une couleur de marque directement sur fond blanc.
+  - Critères d'acceptation : les trois satisfaits et vérifiés depuis la machine — clic sur « Suivi des dossiers » depuis le tableau de bord ouvre l'écran `/suivi` listant chaque financeur avec statut et retour ; un retour « non » ou « en attente » est visuellement distinct d'un retour « oui » (couleur `--rouge-orange` vs vert, en plus du texte) ; un statut ou retour inconnu retombe sur un libellé par défaut (« Statut inconnu » / « Retour inconnu »), vérifié par 2 tests unitaires dédiés.
+  - Rien de reporté sur le périmètre retenu pour cette itération.
+  - Le harnais n'a rien bloqué : `npm test` passait (8 tests, dont 4 nouveaux sur `libelleStatut`/`libelleRetour`), `verifier-deployabilite.sh` ne signalait aucune borne.
+  - **Modifications** :
+    - `frontend/src/lib/suivi.ts` (nouveau) — types, données d'exemple (3 dossiers) et `libelleStatut`/`libelleRetour` avec libellé par défaut (critères 1 et 3).
+    - `frontend/src/lib/suivi.test.ts` (nouveau) — 4 tests unitaires sur les deux fonctions de libellé, cas connus et cas par défaut (critère 3).
+    - `frontend/src/app/suivi/page.tsx` (nouveau) — écran `/suivi`, nav, liste des dossiers avec statut et retour, distinction visuelle du retour (critères 1 et 2).
+    - `frontend/src/app/suivi/page.module.css` (nouveau) — mise en page de l'écran et styles `.retourOui`/`.retourAutre` (critère 2).
+    - `frontend/src/app/page.tsx` — remplace le slogan seul par une nav accessible vers `/` et `/suivi` (critère 1, corrigé en cours de codage).
+    - `frontend/src/app/page.module.css` — styles de la nav, partagés en motif avec `suivi/page.module.css` (critère 1, corrigé en cours de codage).
+    - `e2e/demo.spec.ts` — étapes « Je retourne au tableau de bord puis j'ouvre le suivi des dossiers » et « Je vois le statut d'envoi et le retour de chaque financeur » (hors DoD).
+  - Déployé (frontend seul reconstruit, l'api n'a pas changé) et vérifié depuis la machine (`curl localhost:8080/` pour la nav, `localhost:8080/suivi` pour le contenu statut/retour, `/health` et `/sante` sur 8080 et 8081, tous 200). Démo Playwright rejouée contre `localhost:8080` : passante. Version 4 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
+  - Commité et poussé : _hash à noter après le commit_.
+
+## Itération 5 (stabilisation, sous réserve de temps — voir « Capacité ») : Ce qui sera montré au pitch tient sans accroc
+
+- **Dans le périmètre** : pas de nouvel écran. Corriger ce que les itérations 1 à 4 ont laissé fragile (le 403 sur une URL de fiche à barre oblique finale relevé au bilan de l'itération 2, accessibilité AA de base, lisibilité sur mobile si le temps le permet, `npm test` et `verifier-deployabilite.sh` au vert), republier, signaler.
 - **Hors périmètre** : toute nouvelle fonctionnalité du scénario.
 - **Critères d'acceptation** (3 au plus) :
   - Étant donné `npm test`, quand on le lance, alors il passe sans erreur.
   - Étant donné `./scripts/verifier-deployabilite.sh`, quand on le lance, alors il ne signale aucune borne.
-  - Étant donné le tableau de bord et une fiche financeur, quand on les relit, alors aucun texte n'est illisible (contraste, taille) et aucun lien n'est vague (« en savoir plus »).
+  - Étant donné le tableau de bord, une fiche financeur et l'écran de suivi, quand on les relit, alors aucun texte n'est illisible (contraste, taille) et aucun lien n'est vague (« en savoir plus »).
 - **Hypothèse de l'équipe couverte** : aucune — itération de stabilisation, pas de fonctionnalité.
 - **Codage estimé** : 5 minutes.
 - **Fichiers prévus** : selon ce que la vérification trouve (pas de fichiers nouveaux prévus à l'avance).
 - **Tests unitaires prévus** : aucun nouveau a priori ; on vérifie que les tests existants passent toujours.
-- **Étapes ajoutées à la démo** : aucune — on rejoue celle des itérations 1, 2 et 3 pour confirmer qu'elle passe encore.
+- **Étapes ajoutées à la démo** : aucune — on rejoue celle des itérations 1 à 4 pour confirmer qu'elle passe encore.
 - **Bilan** : _à remplir en fin d'itération_.
 
-## À venir (⚠️ ordre reprioritisé le 2026-12-10 suite à la demande du développeur — à valider par les cadreurs, ce n'était pas leur ordre initial)
+## À venir (⚠️ ordre reprioritisé le 2026-12-10 suite aux demandes du développeur — à valider par les cadreurs, ce n'était pas leur ordre initial)
 
-1. **Menu de navigation + suivi des dossiers / retours des financeurs** — remonté en tête suite à la demande du développeur du 2026-12-10. Fusionne et détaille l'ancien point « Suivi du dossier » (statut envoyé / en attente / retour, rappel de prochaine fenêtre) avec le nouveau besoin « retours des financeurs » (oui/non par financeur) : probablement le même écran, ou deux onglets d'un même menu plutôt que deux écrans séparés — à trancher en planifiant cette itération. Nécessite un premier menu/nav, qui n'existe pas encore dans l'app. Ne tenait pas dans le temps restant de cette session (✂️, voir itération 3).
-2. Analyse d'éligibilité — points remplis / à vérifier / problématiques, jamais une éligibilité affirmée (approfondit le score en étoiles de l'itération 3).
-3. Rétroplanning du dossier — étapes, pièces à rassembler, délais.
-4. Bibliothèque de documents — pièces stockées localement, disponibles ou manquantes pour un financeur donné.
-5. Écran « Qui êtes-vous ? » — choix de persona (trésorière / fondateur), changement de rôle à tout moment, sans connexion ni mot de passe.
-6. Tableau de bord des financeurs — données au-delà des exemples en dur, si une vraie source se dessine.
+1. Analyse d'éligibilité — points remplis / à vérifier / problématiques, jamais une éligibilité affirmée (approfondit le score en étoiles de l'itération 3 et l'écran de suivi de l'itération 4).
+2. Rétroplanning du dossier — étapes, pièces à rassembler, délais.
+3. Bibliothèque de documents — pièces stockées localement, disponibles ou manquantes pour un financeur donné.
+4. Écran « Qui êtes-vous ? » — choix de persona (trésorière / fondateur), changement de rôle à tout moment, sans connexion ni mot de passe.
+5. Tableau de bord des financeurs — données au-delà des exemples en dur, si une vraie source se dessine.
+6. Modifier un statut ou un retour depuis l'écran de suivi (lecture seule pour l'instant, voir itération 4).

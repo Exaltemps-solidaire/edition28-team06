@@ -22,4 +22,15 @@ test("Démo : le cas passant", async ({ page }) => {
     await expect(page.getByText("★★★★☆")).toBeVisible();
     await expect(page.getByRole("link", { name: "Site officiel" })).toBeVisible();
   });
+
+  await test.step("Je retourne au tableau de bord puis j'ouvre le suivi des dossiers", async () => {
+    await page.getByRole("link", { name: "Tableau de bord" }).click();
+    await page.getByRole("link", { name: "Suivi des dossiers" }).click();
+    await expect(page.getByRole("heading", { name: "Suivi des dossiers" })).toBeVisible();
+  });
+
+  await test.step("Je vois le statut d'envoi et le retour de chaque financeur", async () => {
+    await expect(page.getByText("Oui", { exact: true })).toBeVisible();
+    await expect(page.getByText("Non", { exact: true })).toBeVisible();
+  });
 });
