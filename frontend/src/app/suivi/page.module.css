@@ -66,23 +66,47 @@
 
 .cellules {
   display: flex;
-  gap: var(--espace-2);
+  gap: var(--espace-4);
+}
+
+.champEdition {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-1);
+}
+
+.libelleChamp {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
 }
 
 .celluleStatut,
 .celluleRetourOui,
 .celluleRetourAutre {
+  appearance: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 110px;
+  min-width: 140px;
   height: 32px;
   padding: 0 var(--espace-3);
+  border: none;
   border-radius: var(--rayon-sm);
   font-weight: 600;
   font-size: 14px;
   color: var(--primary-text-on);
   text-align: center;
+  text-align-last: center;
+  cursor: pointer;
+  transition: box-shadow var(--transition-ui);
+}
+
+.celluleStatut:focus-visible,
+.celluleRetourOui:focus-visible,
+.celluleRetourAutre:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
 }
 
 .celluleStatut {

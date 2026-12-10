@@ -13,6 +13,9 @@ export const SUIVI_EXEMPLE: SuiviDossier[] = [
   { financeurId: "agence-nationale-du-sport", statut: "en_attente", retour: "en_attente" },
 ];
 
+export const OPTIONS_STATUT: StatutEnvoi[] = ["envoye", "en_attente", "pas_envoye"];
+export const OPTIONS_RETOUR: Retour[] = ["oui", "non", "en_attente"];
+
 export function libelleStatut(statut: string): string {
   switch (statut) {
     case "envoye":

@@ -226,7 +226,53 @@ Le budget initial comptait 23 min/itération (8 codage + 5 publication + 10 tour
   - Déployé (frontend seul reconstruit) et vérifié depuis la machine (`curl localhost:8080/financeurs/fdva` pour les titres de section, `/health` et `/sante` sur 8080 et 8081, tous 200). Version 6 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
   - Commité et poussé : `7d6e3a0`.
 
-## Itération 7 (stabilisation, reportée faute de temps — voir « Capacité ») : Ce qui sera montré au pitch tient sans accroc
+## Itération 7 : Éditer le statut d'envoi et le retour sur l'écran de suivi
+
+- **Contexte** : demande du développeur (2026-12-10 17:40) — « Modifier la fiche des financeurs (tous les champs éditables). On doit pouvoir modifier le suivi du dossier. » Trop gros pour une itération (✂️, voir plus haut) : découpé en itération 7 (suivi, plus petit) puis 8 (fiche financeur, plus gros à cause des deux listes).
+- **❓ Décision d'architecture tranchée par le développeur** : pas de backend câblé aujourd'hui (`api/src/routes.ts` n'a que `/health`/`/sante`, aucune route métier, aucune base). Construire une vraie persistance (Postgres via l'API) est hors de portée du temps restant. Le développeur a choisi **l'option la plus simple : état en mémoire React, perdu au rechargement de la page** — suffisant pour une démo live, pas pour un usage réel. À documenter dans `adr.md`.
+- **Dans le périmètre** : sur `/suivi`, remplacer les cellules de statut et de retour, jusqu'ici en lecture seule, par des listes déroulantes qui modifient l'affichage immédiatement (toujours en cellule pleine colorée).
+- **Hors périmètre** : persistance au-delà de la session du navigateur (rechargement de page = retour aux données d'exemple) ; ajouter ou supprimer un dossier ; modifier l'identité du financeur depuis cet écran.
+- **Critères d'acceptation** (3 au plus) :
+  - Étant donné l'écran de suivi, quand on choisit un autre statut d'envoi dans la liste déroulante, alors la cellule affiche aussitôt le nouveau libellé et la nouvelle couleur.
+  - Étant donné l'écran de suivi, quand on choisit un autre retour, alors la cellule se met à jour de la même façon.
+  - Étant donné les listes d'options proposées, quand on les compare aux valeurs reconnues par `libelleStatut`/`libelleRetour`, alors elles correspondent exactement (aucune option sans libellé) — vérifié par un test unitaire.
+- **Hypothèse de l'équipe couverte** : aucune — reprend l'item 6 de « À venir » (modifier un statut/retour depuis l'écran de suivi).
+- **Codage estimé** : 8 minutes.
+- **Fichiers prévus** : `frontend/src/lib/suivi.ts` (listes d'options), `frontend/src/lib/suivi.test.ts` (test de cohérence options/libellés), `frontend/src/app/suivi/page.tsx` (composant client, état local, `<select>`), `frontend/src/app/suivi/page.module.css` (style des listes déroulantes en cellule colorée).
+- **Tests unitaires prévus** : 1, sur la cohérence entre les options proposées et les libellés reconnus.
+- **Étapes ajoutées à la démo** : finalement ajoutées (voir Bilan) — l'étape existante "Je vois le statut..." s'est cassée (elle cherchait du texte brut, remplacé par des `<select>`), corrigée plutôt que supprimée, et une étape d'édition ajoutée.
+- **Bilan** :
+  - Temps restant annoncé avant le codage : le développeur a confirmé avoir le temps sans donner de minutage précis ("Tu as le temps, fais le").
+  - Durée de codage réelle : 1 minute (budget 8 min, aucun dépassement).
+  - Critères d'acceptation : les trois satisfaits — changer le statut ou le retour dans la liste déroulante met à jour la cellule colorée immédiatement (état React local) ; les options proposées (`OPTIONS_STATUT`/`OPTIONS_RETOUR`) correspondent exactement aux valeurs reconnues par `libelleStatut`/`libelleRetour`, vérifié par 2 nouveaux tests unitaires.
+  - Rien de reporté sur le périmètre retenu. Persistance au-delà du navigateur restée hors périmètre comme tranché par le développeur (❓) — voir entrée `adr.md` du 2026-12-10.
+  - Écart découvert en vérifiant : l'étape de démo "Je vois le statut d'envoi et le retour" cherchait du texte brut ("Oui"/"Non"), introuvable une fois ces valeurs passées dans des `<select>`. Corrigée (recherche par rôle `combobox` et valeur) plutôt que supprimée, et une étape d'édition ajoutée pour couvrir la nouvelle fonctionnalité.
+  - Le harnais n'a rien bloqué : `npm test` passait (10 tests, dont 2 nouveaux), `verifier-deployabilite.sh` ne signalait aucune borne.
+  - **Modifications** :
+    - `frontend/src/lib/suivi.ts` — ajoute `OPTIONS_STATUT` et `OPTIONS_RETOUR` (critères 1 et 3).
+    - `frontend/src/lib/suivi.test.ts` — 2 tests sur la cohérence options/libellés (critère 3).
+    - `frontend/src/app/suivi/page.tsx` — composant client, état local `useState`, cellules statut/retour remplacées par des `<select>` éditables (critères 1 et 2).
+    - `frontend/src/app/suivi/page.module.css` — style des `<select>` en cellule pleine colorée, label de champ (critères 1 et 2).
+    - `e2e/demo.spec.ts` — étape de lecture corrigée, étape d'édition ajoutée (hors DoD).
+  - Déployé (frontend seul reconstruit) et vérifié depuis la machine (`curl localhost:8080/suivi` pour les `<select>` rendus, `/health` et `/sante` sur 8080 et 8081, tous 200). Démo Playwright rejouée contre `localhost:8080` : passante après correction. Version 7 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
+  - Commité et poussé : _hash à noter après le commit_.
+
+## Itération 8 : Éditer tous les champs de la fiche financeur
+
+- **Dans le périmètre** : sur `/financeurs/[id]`, rendre éditables tous les champs : nom, étoiles, site web, montant, fenêtre de dépôt, et les deux listes (critères, pièces à fournir) avec ajout/suppression d'un élément. État en mémoire React, même choix qu'en itération 7 (perdu au rechargement).
+- **Hors périmètre** : persistance ; ajouter ou supprimer un financeur entier ; validation poussée (on garde juste la borne 0-5 déjà existante sur les étoiles).
+- **Critères d'acceptation** (3 au plus) :
+  - Étant donné la fiche d'un financeur, quand on modifie un champ texte (nom, montant, fenêtre, site web), alors l'affichage se met à jour immédiatement.
+  - Étant donné le champ étoiles, quand on le modifie, alors le rendu en étoiles se met à jour et reste borné entre 0 et 5 — vérifié par un test unitaire.
+  - Étant donné la liste des critères ou des pièces, quand on ajoute ou supprime un élément, alors la liste se met à jour sans planter, y compris si elle devient vide.
+- **Hypothèse de l'équipe couverte** : aucune — reprend la demande du développeur du 2026-12-10 17:40.
+- **Codage estimé** : 10 minutes (le plus gros morceau : deux listes éditables en plus des champs simples) — ⚠️ alarme stricte à 8 minutes.
+- **Fichiers prévus** : `frontend/src/lib/financeurs.ts` (fonction de bornage des étoiles si pas déjà exposée), `frontend/src/lib/financeurs.test.ts`, `frontend/src/app/financeurs/[id]/page.tsx` (composant client, état local, inputs, ajout/suppression de ligne), `frontend/src/app/financeurs/[id]/page.module.css` (style des inputs et des lignes éditables).
+- **Tests unitaires prévus** : 1 à 2, sur le bornage des étoiles à l'édition.
+- **Étapes ajoutées à la démo** : aucune (même raison qu'en itération 7).
+- **Bilan** : _à remplir en fin d'itération_.
+
+## Itération 9 (stabilisation, reportée faute de temps — voir « Capacité ») : Ce qui sera montré au pitch tient sans accroc
 
 - **Dans le périmètre** : pas de nouvel écran. Corriger ce que les itérations 1 à 5 ont laissé fragile (le 403 sur une URL de fiche à barre oblique finale relevé au bilan de l'itération 2, accessibilité AA de base, lisibilité sur mobile si le temps le permet, `npm test` et `verifier-deployabilite.sh` au vert), republier, signaler.
 - **Hors périmètre** : toute nouvelle fonctionnalité du scénario.

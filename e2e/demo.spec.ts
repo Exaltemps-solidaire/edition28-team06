@@ -30,7 +30,14 @@ test("Démo : le cas passant", async ({ page }) => {
   });
 
   await test.step("Je vois le statut d'envoi et le retour de chaque financeur", async () => {
-    await expect(page.getByText("Oui", { exact: true })).toBeVisible();
-    await expect(page.getByText("Non", { exact: true })).toBeVisible();
+    const retours = page.getByRole("combobox", { name: "Retour" });
+    await expect(retours.first()).toHaveValue("oui");
+    await expect(retours.nth(1)).toHaveValue("non");
+  });
+
+  await test.step("Je modifie le retour d'un financeur depuis le suivi", async () => {
+    const retours = page.getByRole("combobox", { name: "Retour" });
+    await retours.nth(1).selectOption("oui");
+    await expect(retours.nth(1)).toHaveValue("oui");
   });
 });
