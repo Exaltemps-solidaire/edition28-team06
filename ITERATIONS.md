@@ -345,6 +345,7 @@ Le budget initial comptait 23 min/itération (8 codage + 5 publication + 10 tour
     - `e2e/demo.spec.ts` — fiche financeur : corrige l'assertion « FDVA » (heading → valeur du champ Nom) cassée depuis l'itération 8 ; ajoute l'étape Kanban.
   - Déploiement : image `frontend` reconstruite/poussée/redéployée (`podman compose ... up -d --force-recreate frontend`), `curl localhost:8080/` et `localhost:8081/health` répondent, les 3 titres de colonne sont présents dans le HTML rendu de `/suivi`.
   - Signalé à PM Lab : `./scripts/signaler-version.sh 10` → version 10 enregistrée.
+  - Commit : `ab3bdb2`.
 
 ## Itération 11 (stabilisation, reportée faute de temps — voir « Capacité ») : Ce qui sera montré au pitch tient sans accroc
 
