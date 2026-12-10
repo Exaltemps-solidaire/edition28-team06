@@ -164,7 +164,7 @@ Le budget initial comptait 23 min/itération (8 codage + 5 publication + 10 tour
     - `frontend/src/app/page.module.css` — styles de la nav, partagés en motif avec `suivi/page.module.css` (critère 1, corrigé en cours de codage).
     - `e2e/demo.spec.ts` — étapes « Je retourne au tableau de bord puis j'ouvre le suivi des dossiers » et « Je vois le statut d'envoi et le retour de chaque financeur » (hors DoD).
   - Déployé (frontend seul reconstruit, l'api n'a pas changé) et vérifié depuis la machine (`curl localhost:8080/` pour la nav, `localhost:8080/suivi` pour le contenu statut/retour, `/health` et `/sante` sur 8080 et 8081, tous 200). Démo Playwright rejouée contre `localhost:8080` : passante. Version 4 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
-  - Commité et poussé : _hash à noter après le commit_.
+  - Commité et poussé : `566c6de`.
 
 ## Itération 5 (stabilisation, sous réserve de temps — voir « Capacité ») : Ce qui sera montré au pitch tient sans accroc
 
