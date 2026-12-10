@@ -12,6 +12,12 @@ test("Démo : le cas passant", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Fondation de France" })).toBeVisible();
   });
 
+  await test.step("Je bascule le tableau de bord en vue tableau", async () => {
+    await page.getByRole("button", { name: "Tableau" }).click();
+    await expect(page.getByRole("link", { name: "Fondation de France" })).toBeVisible();
+    await page.getByRole("button", { name: "Cartes" }).click();
+  });
+
   await test.step("J'ouvre la fiche d'un financeur", async () => {
     await page.getByRole("heading", { name: "FDVA" }).click();
     await expect(page.getByRole("heading", { name: "FDVA" })).toBeVisible();

@@ -301,7 +301,20 @@ Le budget initial comptait 23 min/itération (8 codage + 5 publication + 10 tour
 - **Fichiers prévus** : `frontend/src/app/page.tsx` (composant client, état de bascule, rendu conditionnel cartes/tableau), `frontend/src/app/page.module.css` (styles du tableau, sur les tokens posés en itération 5).
 - **Tests unitaires prévus** : aucun nouveau a priori — bascule d'affichage pur, aucune logique métier nouvelle (pas de tri, pas de calcul).
 - **Étapes ajoutées à la démo** : bascule vers la vue tableau depuis le tableau de bord, vérification qu'une ligne de financeur y est visible.
-- **Bilan** : _à remplir en fin d'itération_.
+- **Bilan** :
+  - Temps restant : confirmé suffisant sans minutage précis au moment de planifier (« Tu as le temps, en avant »), redemandé seulement implicitement au « Go pour l'itération 9 » du développeur — pas de nouvelle réponse chiffrée, même pattern qu'aux itérations 7 et 8.
+  - ❓ Hypothèse de l'écran (tableau de bord des financeurs) non contredite par le développeur entre la planification et le « Go » : codée telle quelle.
+  - Codage réel : 1 minute (budget 8 minutes, aucun dépassement).
+  - Critères d'acceptation : les 3 satisfaits — la vue tableau liste chaque financeur en ligne (nom, étoiles, montant, fenêtre), toute la ligne est cliquable (gestionnaire sur `<tr>` via `useRouter`, plus un lien accessible sur le nom pour le clavier) et ouvre la fiche ; rebasculer sur « Cartes » restitue l'affichage identique à avant l'itération ; `npm test` (10/10), `npm run lint` et `npm run build` passent toujours.
+  - Aucun test unitaire ajouté, comme prévu : bascule d'affichage pure, aucune logique métier nouvelle.
+  - Écart mineur au plan : `page.tsx` est devenu un composant client (`"use client"`, ajout de `useState`/`useRouter`) pour porter l'état de bascule — non mentionné explicitement dans le plan mais cohérent avec le pattern déjà suivi pour `/suivi` (itération 7) et la fiche financeur (itération 8).
+  - Rien bloqué ni refusé par le harnais : `verifier-deployabilite.sh` ne signale aucune borne.
+  - **Modifications** :
+    - `frontend/src/app/page.tsx` — composant client, état `vue` (cartes/tableau), bascule par boutons, rendu conditionnel liste de cartes / tableau HTML avec ligne cliquable (critères 1 et 2).
+    - `frontend/src/app/page.module.css` — styles de la bascule et du tableau (bordures, en-têtes, ligne au survol), sur les tokens posés en itération 5 (critères 1 et 2).
+    - `e2e/demo.spec.ts` — étape de bascule vers la vue tableau et vérification d'une ligne financeur (hors DoD).
+  - Déployé (frontend seul reconstruit) et vérifié depuis la machine : `/health` et `/sante` sur 8080, `/health` sur 8081, tous 200 ; la page d'accueil contient les boutons « Cartes »/« Tableau ». Démo Playwright rejouée contre `localhost:8080` : passante. Version 9 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
+  - Commité et poussé : _hash à renseigner après le commit_.
 
 ## Itération 10 : Vue en Kanban (simple) pour le suivi des dossiers
 
