@@ -44,50 +44,61 @@ export default function SuiviDossiers() {
         Statut d&apos;envoi et retour de chaque financeur. Exemples de démonstration, pas des
         données réelles.
       </p>
-      <ul className={styles.liste}>
-        {dossiers.map((dossier) => {
-          const financeur = getFinanceurParId(dossier.financeurId);
-          return (
-            <li key={dossier.financeurId} className={styles.carte}>
-              <h2>{financeur?.nom ?? "Financeur inconnu"}</h2>
-              <div className={styles.cellules}>
-                <label className={styles.champEdition}>
-                  <span className={styles.libelleChamp}>Statut d&apos;envoi</span>
-                  <select
-                    className={styles.celluleStatut}
-                    value={dossier.statut}
-                    onChange={(e) =>
-                      modifierStatut(dossier.financeurId, e.target.value as StatutEnvoi)
-                    }
-                  >
-                    {OPTIONS_STATUT.map((option) => (
-                      <option key={option} value={option}>
-                        {libelleStatut(option)}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className={styles.champEdition}>
-                  <span className={styles.libelleChamp}>Retour</span>
-                  <select
-                    className={
-                      dossier.retour === "oui" ? styles.celluleRetourOui : styles.celluleRetourAutre
-                    }
-                    value={dossier.retour}
-                    onChange={(e) => modifierRetour(dossier.financeurId, e.target.value as Retour)}
-                  >
-                    {OPTIONS_RETOUR.map((option) => (
-                      <option key={option} value={option}>
-                        {libelleRetour(option)}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+      <div className={styles.kanban}>
+        {OPTIONS_STATUT.map((statut) => (
+          <div key={statut} className={styles.colonne}>
+            <h2 className={styles.colonneTitre}>{libelleStatut(statut)}</h2>
+            <div className={styles.colonneCartes}>
+              {dossiers
+                .filter((dossier) => dossier.statut === statut)
+                .map((dossier) => {
+                  const financeur = getFinanceurParId(dossier.financeurId);
+                  return (
+                    <div key={dossier.financeurId} className={styles.carteKanban}>
+                      <h3>{financeur?.nom ?? "Financeur inconnu"}</h3>
+                      <label className={styles.champEdition}>
+                        <span className={styles.libelleChamp}>Statut d&apos;envoi</span>
+                        <select
+                          className={styles.celluleStatut}
+                          value={dossier.statut}
+                          onChange={(e) =>
+                            modifierStatut(dossier.financeurId, e.target.value as StatutEnvoi)
+                          }
+                        >
+                          {OPTIONS_STATUT.map((option) => (
+                            <option key={option} value={option}>
+                              {libelleStatut(option)}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label className={styles.champEdition}>
+                        <span className={styles.libelleChamp}>Retour</span>
+                        <select
+                          className={
+                            dossier.retour === "oui"
+                              ? styles.celluleRetourOui
+                              : styles.celluleRetourAutre
+                          }
+                          value={dossier.retour}
+                          onChange={(e) =>
+                            modifierRetour(dossier.financeurId, e.target.value as Retour)
+                          }
+                        >
+                          {OPTIONS_RETOUR.map((option) => (
+                            <option key={option} value={option}>
+                              {libelleRetour(option)}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    </div>
+                  );
+                })}
+            </div>
+          </div>
+        ))}
+      </div>
     </main>
   );
 }

@@ -20,7 +20,7 @@ test("Démo : le cas passant", async ({ page }) => {
 
   await test.step("J'ouvre la fiche d'un financeur", async () => {
     await page.getByRole("heading", { name: "FDVA" }).click();
-    await expect(page.getByRole("heading", { name: "FDVA" })).toBeVisible();
+    await expect(page.getByLabel("Nom")).toHaveValue("FDVA");
     await expect(page.getByText("à vérifier sur la source officielle").first()).toBeVisible();
   });
 
@@ -51,5 +51,17 @@ test("Démo : le cas passant", async ({ page }) => {
     const retours = page.getByRole("combobox", { name: "Retour" });
     await retours.nth(1).selectOption("oui");
     await expect(retours.nth(1)).toHaveValue("oui");
+  });
+
+  await test.step("Je vois le suivi en colonnes Kanban et je déplace un dossier", async () => {
+    await expect(page.getByRole("heading", { name: "Envoyé", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "En attente" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Pas encore envoyé" })).toBeVisible();
+    const statuts = page.getByRole("combobox", { name: "Statut d'envoi" });
+    await statuts.nth(2).selectOption("pas_envoye");
+    const colonnePasEnvoye = page
+      .getByRole("heading", { name: "Pas encore envoyé" })
+      .locator("..");
+    await expect(colonnePasEnvoye.getByText("Agence nationale du Sport")).toBeVisible();
   });
 });

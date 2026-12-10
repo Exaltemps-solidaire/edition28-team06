@@ -318,19 +318,33 @@ Le budget initial comptait 23 min/itération (8 codage + 5 publication + 10 tour
 
 ## Itération 10 : Vue en Kanban (simple) pour le suivi des dossiers
 
-- **❓ Écran choisi pour la vue Kanban** : symétrique à l'itération 9 — le suivi des dossiers (`/suivi`) a déjà un champ « statut d'envoi » à 3 valeurs (itération 4), qui se prête nativement à des colonnes Kanban. À confirmer par le développeur avant le codage, même réserve qu'en itération 9.
-- **Dans le périmètre** : sur `/suivi`, ajouter une bascule « Liste / Kanban » (état local, pas persisté). La vue Kanban affiche 3 colonnes, une par statut d'envoi (Envoyé / En attente / Pas encore envoyé) ; chaque carte montre le nom du financeur et son retour (même badge coloré qu'aujourd'hui) ainsi que la liste déroulante de statut déjà existante (itération 7) ; changer le statut d'une carte la déplace aussitôt dans la colonne correspondante, en réutilisant l'état React déjà en mémoire.
-- **Hors périmètre** : glisser-déposer une carte entre colonnes (« simple » = pas de drag-and-drop, on change le statut via la liste déroulante existante) ; réordonnancement des cartes dans une colonne ; colonnes personnalisables ; persistance de la préférence de vue entre rechargements.
+- **❓ Écran choisi pour la vue Kanban** : symétrique à l'itération 9 — le suivi des dossiers (`/suivi`) a déjà un champ « statut d'envoi » à 3 valeurs (itération 4), qui se prête nativement à des colonnes Kanban. Non contredit par le développeur depuis la planification.
+- **⚠️ Correction du développeur au moment du « Go »** : pas de bascule Liste/Kanban — **la vue en liste (cartes) de `/suivi` est retirée**, le Kanban devient la seule vue de cet écran. Différent du choix fait en itération 9 (où la bascule Cartes/Tableau a été gardée) : ici, un seul affichage, plus simple, assumé par le développeur.
+- **Dans le périmètre** : sur `/suivi`, remplacer la liste actuelle par un tableau Kanban à 3 colonnes, une par statut d'envoi (Envoyé / En attente / Pas encore envoyé) ; chaque carte montre le nom du financeur et son retour (même badge coloré qu'aujourd'hui) ainsi que la liste déroulante de statut déjà existante (itération 7) ; changer le statut d'une carte la déplace aussitôt dans la colonne correspondante, en réutilisant l'état React déjà en mémoire.
+- **Hors périmètre** : glisser-déposer une carte entre colonnes (« simple » = pas de drag-and-drop, on change le statut via la liste déroulante existante) ; réordonnancement des cartes dans une colonne ; colonnes personnalisables ; persistance ; garder une bascule vers l'ancienne vue liste (retirée, voir ⚠️ ci-dessus).
 - **Critères d'acceptation** (3 au plus) :
-  - Étant donné l'écran de suivi, quand on bascule sur « Vue Kanban », alors chaque dossier apparaît dans la colonne correspondant à son statut d'envoi actuel.
-  - Étant donné une carte en vue Kanban, quand on change son statut via la liste déroulante, alors elle passe immédiatement dans la colonne du nouveau statut.
+  - Étant donné l'écran de suivi, quand on l'ouvre, alors chaque dossier apparaît directement dans la colonne correspondant à son statut d'envoi actuel (3 colonnes, pas de bascule).
+  - Étant donné une carte, quand on change son statut via la liste déroulante, alors elle passe immédiatement dans la colonne du nouveau statut.
   - Étant donné `npm test` et `verifier-deployabilite.sh`, quand on les relance après ce changement, alors ils passent toujours.
 - **Hypothèse de l'équipe couverte** : aucune — nouvelle demande du développeur, pas une étape du scénario PRD.
-- **Codage estimé** : 8 minutes.
-- **Fichiers prévus** : `frontend/src/app/suivi/page.tsx` (bascule, regroupement des dossiers par statut), `frontend/src/app/suivi/page.module.css` (colonnes Kanban, sur les tokens existants).
+- **Codage estimé** : 7 minutes (plus simple que prévu : pas de bascule à coder).
+- **Fichiers prévus** : `frontend/src/app/suivi/page.tsx` (regroupement des dossiers par statut, rendu en colonnes), `frontend/src/app/suivi/page.module.css` (colonnes Kanban, sur les tokens existants ; classes `.carte`/`.liste` de l'ancienne vue retirées si devenues inutiles).
 - **Tests unitaires prévus** : aucun nouveau a priori (regroupement pur d'affichage sur une donnée déjà testée) ; si le regroupement devient une fonction isolée non triviale (ex. `grouperParStatut`), un test dédié sera ajouté en cours de codage plutôt que forcé a priori.
-- **Étapes ajoutées à la démo** : bascule vers la vue Kanban depuis le suivi, vérification qu'un dossier apparaît dans la bonne colonne.
-- **Bilan** : _à remplir en fin d'itération_.
+- **Étapes ajoutées à la démo** : l'étape existante qui vérifie le statut/retour sur `/suivi` continue de s'appliquer (mêmes rôles ARIA `combobox`) ; à corriger si la nouvelle structure casse les sélecteurs utilisés.
+- **Bilan** :
+  - Temps restant confirmé suffisant sans minutage précis (« Go » du développeur, pas de nouvelle question posée).
+  - Codage réel : **0 minute** (chrono `.iterations/10.debut`/`.fin`), bien sous le budget révisé de 7 minutes — aucun dépassement, aucune question d'alarme nécessaire.
+  - Les 3 critères d'acceptation sont satisfaits : 3 colonnes à l'ouverture (pas de bascule), changement de statut via le select déplace la carte immédiatement (réutilise `modifierStatut` de l'itération 7, sans nouvel état), `npm test` (10/10) et `./scripts/verifier-deployabilite.sh` (aucune borne) passent toujours.
+  - Correction du développeur appliquée avant codage : la vue liste (cartes) de `/suivi` est bien retirée, pas de bascule — un seul affichage.
+  - Aucun nouveau test unitaire : le regroupement par statut reste un filtre inline sur une donnée déjà testée (`OPTIONS_STATUT`, `libelleStatut`), pas une fonction isolée à tester séparément.
+  - **Écart découvert en vérifiant** (hors périmètre de cette itération, sans lien avec le Kanban) : en rejouant `e2e/demo.spec.ts`, l'étape « J'ouvre la fiche d'un financeur » échouait — elle cherchait un `heading` nommé « FDVA » sur la fiche, alors que l'itération 8 a transformé le nom en champ `<input>` éditable (plus un titre). Corrigé en vérifiant la valeur du champ (`getByLabel("Nom")`) plutôt qu'un rôle `heading`, au lieu de supprimer l'étape.
+  - Étape de démo ajoutée pour le Kanban : vérifie les 3 titres de colonne (`exact: true` pour distinguer « Envoyé » de « Pas encore envoyé »), déplace un dossier (Agence nationale du Sport) vers « Pas encore envoyé » via le select de statut, et vérifie qu'il apparaît dans la bonne colonne.
+  - **Modifications** :
+    - `frontend/src/app/suivi/page.tsx` — remplace la liste de cartes par 3 colonnes Kanban (une par statut), réutilise `modifierStatut`/`modifierRetour` de l'itération 7 ; sert les 3 critères d'acceptation.
+    - `frontend/src/app/suivi/page.module.css` — classes `.kanban`/`.colonne`/`.colonneTitre`/`.colonneCartes`/`.carteKanban` ajoutées, `.liste`/`.carte`/`.cellules` de l'ancienne vue retirées (devenues inutiles).
+    - `e2e/demo.spec.ts` — fiche financeur : corrige l'assertion « FDVA » (heading → valeur du champ Nom) cassée depuis l'itération 8 ; ajoute l'étape Kanban.
+  - Déploiement : image `frontend` reconstruite/poussée/redéployée (`podman compose ... up -d --force-recreate frontend`), `curl localhost:8080/` et `localhost:8081/health` répondent, les 3 titres de colonne sont présents dans le HTML rendu de `/suivi`.
+  - Signalé à PM Lab : `./scripts/signaler-version.sh 10` → version 10 enregistrée.
 
 ## Itération 11 (stabilisation, reportée faute de temps — voir « Capacité ») : Ce qui sera montré au pitch tient sans accroc
 

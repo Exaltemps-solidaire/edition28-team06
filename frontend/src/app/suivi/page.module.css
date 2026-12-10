@@ -44,29 +44,47 @@
   margin-bottom: var(--espace-6);
 }
 
-.liste {
+.kanban {
   display: flex;
-  flex-direction: column;
   gap: var(--espace-4);
-  list-style: none;
+  align-items: flex-start;
+  overflow-x: auto;
 }
 
-.carte {
+.colonne {
+  flex: 1;
+  min-width: 220px;
+  background: var(--bg-app);
   border: 1px solid var(--border-layout);
   border-radius: var(--rayon-md);
-  padding: var(--espace-4) var(--espace-6);
+  padding: var(--espace-3);
+}
+
+.colonneTitre {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: var(--espace-3);
+}
+
+.colonneCartes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
+
+.carteKanban {
+  border: 1px solid var(--border-layout);
+  border-radius: var(--rayon-md);
+  padding: var(--espace-3);
   background: var(--bg-surface);
   box-shadow: var(--ombre-xs);
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--espace-4);
+  flex-direction: column;
+  gap: var(--espace-2);
 }
 
-.cellules {
-  display: flex;
-  gap: var(--espace-4);
+.carteKanban h3 {
+  font-size: 14px;
 }
 
 .champEdition {
