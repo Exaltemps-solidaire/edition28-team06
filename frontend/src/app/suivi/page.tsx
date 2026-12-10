@@ -25,15 +25,16 @@ export default function SuiviDossiers() {
           return (
             <li key={dossier.financeurId} className={styles.carte}>
               <h2>{financeur?.nom ?? "Financeur inconnu"}</h2>
-              <p>Statut d&apos;envoi : {libelleStatut(dossier.statut)}</p>
-              <p>
-                Retour :{" "}
+              <div className={styles.cellules}>
+                <span className={styles.celluleStatut}>{libelleStatut(dossier.statut)}</span>
                 <span
-                  className={dossier.retour === "oui" ? styles.retourOui : styles.retourAutre}
+                  className={
+                    dossier.retour === "oui" ? styles.celluleRetourOui : styles.celluleRetourAutre
+                  }
                 >
                   {libelleRetour(dossier.retour)}
                 </span>
-              </p>
+              </div>
             </li>
           );
         })}

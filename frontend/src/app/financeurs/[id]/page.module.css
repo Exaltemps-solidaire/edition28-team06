@@ -1,28 +1,63 @@
 .main {
   max-width: 640px;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: var(--espace-6) var(--espace-4);
+  width: 100%;
+  background: var(--bg-surface);
+  border-radius: var(--rayon-lg) var(--rayon-lg) 0 0;
 }
 
 .retour {
-  display: inline-block;
-  margin-bottom: 16px;
-  color: var(--rouge-orange);
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 var(--espace-3);
+  margin-bottom: var(--espace-4);
+  border-radius: var(--rayon-sm);
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color var(--transition-ui);
+}
+
+.retour:hover {
+  background: var(--bg-hover);
 }
 
 .score {
   display: inline-block;
-  background: var(--jaune);
-  color: var(--encre);
-  padding: 4px 12px;
-  border-radius: 999px;
+  background: var(--primary-selected);
+  color: var(--text-primary);
+  padding: var(--espace-1) var(--espace-3);
+  border-radius: var(--rayon-sm);
   font-weight: 600;
+  margin: var(--espace-2) 0;
+}
+
+.main section {
+  margin-top: var(--espace-6);
+}
+
+.main a[target="_blank"] {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 var(--espace-4);
+  border-radius: var(--rayon-sm);
+  border: 1px solid var(--border-ui);
+  color: var(--text-primary);
+  font-weight: 500;
+  transition: background-color var(--transition-ui);
+}
+
+.main a[target="_blank"]:hover {
+  background: var(--bg-hover);
 }
 
 .verifier {
   display: block;
-  margin-top: 16px;
-  font-size: 0.85rem;
-  color: var(--encre);
-  opacity: 0.75;
+  margin-top: var(--espace-6);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
 }

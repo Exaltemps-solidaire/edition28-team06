@@ -166,9 +166,42 @@ Le budget initial comptait 23 min/itération (8 codage + 5 publication + 10 tour
   - Déployé (frontend seul reconstruit, l'api n'a pas changé) et vérifié depuis la machine (`curl localhost:8080/` pour la nav, `localhost:8080/suivi` pour le contenu statut/retour, `/health` et `/sante` sur 8080 et 8081, tous 200). Démo Playwright rejouée contre `localhost:8080` : passante. Version 4 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
   - Commité et poussé : `566c6de`.
 
-## Itération 5 (stabilisation, sous réserve de temps — voir « Capacité ») : Ce qui sera montré au pitch tient sans accroc
+## Itération 5 : Refonte visuelle — style Monday.com (Vibe) adapté à la charte Phénix
 
-- **Dans le périmètre** : pas de nouvel écran. Corriger ce que les itérations 1 à 4 ont laissé fragile (le 403 sur une URL de fiche à barre oblique finale relevé au bilan de l'itération 2, accessibilité AA de base, lisibilité sur mobile si le temps le permet, `npm test` et `verifier-deployabilite.sh` au vert), republier, signaler.
+- **Contexte** : demande du développeur (2026-12-10 17:23) d'adopter le langage visuel des outils de work management type Monday.com (système « Vibe ») — densité, cartes/tableaux, ombres, rayons, statuts en cellules colorées — **sans reprendre les couleurs Monday** : la palette doit rester celle de la charte Phénix (jaune/orange/rouge-orange/encre). Aucune logique métier, route ou donnée ne change : uniquement CSS/classes/layout.
+- **⚠️ Décisions prises sans aller-retour, faute de temps (20 minutes annoncées pour tout le reste du build)** :
+  - Palette : `--primary` = `--rouge-orange` (couleur d'action déjà utilisée pour les états actifs), `--primary-selected` = teinte pâle de jaune, statut "oui/validé" = vert déjà en usage (`#1a7f3c`, pas de vert dans la charte mais déjà adopté en itération 4), statut "non/erreur" = `--rouge-orange`, "en attente" = `--orange`.
+  - Polices : Poppins (titres) + Figtree (texte courant), chargées via `next/font/google` (auto-hébergées par Next, donc aucune requête réseau depuis le navigateur du visiteur — évite tout souci de CSP `script-src`/CDN signalé par le `/CLAUDE.md` du serveur).
+  - **Hors périmètre, explicitement coupé (✂️)** : sidebar et top-nav séparées (l'app n'a que 3 écrans, la nav existante suffit, juste restylée) ; mode sombre (contredit la décision déjà actée "pas de bascule sombre, contraste validé" — je ne la change pas sans validation explicite) ; tableaux multi-groupes, modales, toasts, onglets (aucun composant de ce type n'existe dans l'app, en créer un sans besoin fonctionnel serait hors scope) ; recherche/filtres/tri dans l'en-tête (inventerait une fonctionnalité absente du scénario).
+  - Composants réellement restylés : boutons/liens ("Site officiel"), cartes (tableau de bord, suivi), statut/retour de l'écran de suivi en cellules pleines colorées (le seul endroit où un style "colonne de statut" Monday s'applique vraiment), nav, typographie et tokens globaux (couleurs, rayons, espacements, ombres).
+- **Critères d'acceptation** (3 au plus) :
+  - Étant donné n'importe quel écran, quand on le regarde, alors les rayons, ombres, espacements et polices suivent les tokens définis (plus de valeurs codées en dur disparates), en couleurs Phénix (aucune couleur Monday).
+  - Étant donné l'écran de suivi, quand on lit un statut ou un retour, alors il s'affiche en cellule pleine colorée (texte blanc), pas en simple texte coloré.
+  - Étant donné `npm test` et `verifier-deployabilite.sh`, quand on les lance après la refonte, alors ils passent toujours (aucune logique touchée).
+- **Codage estimé** : 10 minutes (budget serré, alarme stricte à 8 min vu les 20 minutes totales restantes).
+- **Fichiers prévus** : `frontend/src/app/globals.css` (tokens), `frontend/src/app/layout.tsx` (polices), `frontend/src/app/page.module.css`, `frontend/src/app/suivi/page.tsx` + `page.module.css`, `frontend/src/app/financeurs/[id]/page.tsx` + `page.module.css` — au-delà du repère « 5 fichiers », assumé explicitement : une refonte visuelle touche par nature tous les écrans.
+- **Tests unitaires prévus** : aucun nouveau — pur CSS/markup, pas de logique métier touchée.
+- **Étapes ajoutées à la démo** : aucune — la démo existante doit continuer à passer à l'identique (mêmes rôles ARIA, mêmes textes).
+- **Bilan** :
+  - Temps restant annoncé avant le codage : 20 minutes, à 2026-12-10 17:23. Validation cadreurs toujours absente ; le développeur a lui-même tranché les deux points flous que j'avais soulevés (garder la charte Phénix, pas Monday ; 20 minutes au total) — pas un nouveau flou à documenter.
+  - Durée de codage réelle : 2 minutes (budget 10 min, aucun dépassement, aucune alarme déclenchée).
+  - Critères d'acceptation : les trois satisfaits — tokens (couleurs, rayons, ombres, espacements, polices Poppins/Figtree) posés dans `globals.css` et utilisés par tous les écrans, plus aucune valeur codée en dur disparate ; statut et retour de l'écran de suivi affichés en cellules pleines colorées (orange "en attente", vert "oui", rouge-orange "non"), texte blanc ; `npm test` (8 tests) et `verifier-deployabilite.sh` passent toujours sans aucune borne.
+  - Reporté, volontairement et hors périmètre dès la planification (pas un oubli) : sidebar/top-nav séparées, mode sombre (contredirait la décision "pas de bascule sombre" déjà actée — nécessite une validation explicite avant d'y revenir), tableaux multi-groupes/modales/toasts/onglets (aucun besoin fonctionnel actuel), recherche/filtres/tri (fonctionnalité absente du scénario).
+  - Le harnais n'a rien bloqué : `npm test` passait, `verifier-deployabilite.sh` ne signalait aucune borne. Démo Playwright rejouée contre `localhost:8080` : passante sans modification (mêmes textes et rôles ARIA, seul le visuel a changé).
+  - Aucun écart par rapport au plan.
+  - **Modifications** :
+    - `frontend/src/app/globals.css` — tokens de design (couleurs Phénix mappées en rôles Monday, rayons, espacements, ombres, échelle typographique) (critère 1).
+    - `frontend/src/app/layout.tsx` — polices Poppins (titres) et Figtree (texte), auto-hébergées via `next/font/google` (critère 1).
+    - `frontend/src/app/page.module.css` — nav en pastille, cartes avec ombre et hover, badge de score sur les tokens (critère 1).
+    - `frontend/src/app/suivi/page.tsx` — statut et retour regroupés dans des cellules colorées plutôt que du texte inline (critère 2).
+    - `frontend/src/app/suivi/page.module.css` — nav, cartes, cellules de statut/retour pleines couleur (critères 1 et 2).
+    - `frontend/src/app/financeurs/[id]/page.module.css` — lien retour et lien "Site officiel" restylés en boutons secondaire/tertiaire, score sur les tokens (critère 1).
+  - Déployé (frontend seul reconstruit, l'api n'a pas changé) et vérifié depuis la machine (`curl localhost:8080/` pour la nav, `/suivi` pour les cellules de statut/retour, `/health` et `/sante` sur 8080 et 8081, tous 200). Version 5 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
+  - Commité et poussé : _hash à noter après le commit_.
+
+## Itération 6 (stabilisation, reportée faute de temps — voir « Capacité ») : Ce qui sera montré au pitch tient sans accroc
+
+- **Dans le périmètre** : pas de nouvel écran. Corriger ce que les itérations 1 à 5 ont laissé fragile (le 403 sur une URL de fiche à barre oblique finale relevé au bilan de l'itération 2, accessibilité AA de base, lisibilité sur mobile si le temps le permet, `npm test` et `verifier-deployabilite.sh` au vert), republier, signaler.
 - **Hors périmètre** : toute nouvelle fonctionnalité du scénario.
 - **Critères d'acceptation** (3 au plus) :
   - Étant donné `npm test`, quand on le lance, alors il passe sans erreur.
@@ -178,7 +211,7 @@ Le budget initial comptait 23 min/itération (8 codage + 5 publication + 10 tour
 - **Codage estimé** : 5 minutes.
 - **Fichiers prévus** : selon ce que la vérification trouve (pas de fichiers nouveaux prévus à l'avance).
 - **Tests unitaires prévus** : aucun nouveau a priori ; on vérifie que les tests existants passent toujours.
-- **Étapes ajoutées à la démo** : aucune — on rejoue celle des itérations 1 à 4 pour confirmer qu'elle passe encore.
+- **Étapes ajoutées à la démo** : aucune — on rejoue celle des itérations 1 à 5 pour confirmer qu'elle passe encore.
 - **Bilan** : _à remplir en fin d'itération_.
 
 ## À venir (⚠️ ordre reprioritisé le 2026-12-10 suite aux demandes du développeur — à valider par les cadreurs, ce n'était pas leur ordre initial)
