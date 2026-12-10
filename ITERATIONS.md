@@ -314,7 +314,7 @@ Le budget initial comptait 23 min/itération (8 codage + 5 publication + 10 tour
     - `frontend/src/app/page.module.css` — styles de la bascule et du tableau (bordures, en-têtes, ligne au survol), sur les tokens posés en itération 5 (critères 1 et 2).
     - `e2e/demo.spec.ts` — étape de bascule vers la vue tableau et vérification d'une ligne financeur (hors DoD).
   - Déployé (frontend seul reconstruit) et vérifié depuis la machine : `/health` et `/sante` sur 8080, `/health` sur 8081, tous 200 ; la page d'accueil contient les boutons « Cartes »/« Tableau ». Démo Playwright rejouée contre `localhost:8080` : passante. Version 9 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
-  - Commité et poussé : _hash à renseigner après le commit_.
+  - Commité et poussé : `af2f1dc`.
 
 ## Itération 10 : Vue en Kanban (simple) pour le suivi des dossiers
 
