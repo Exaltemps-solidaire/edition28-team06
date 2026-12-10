@@ -224,7 +224,7 @@ Le budget initial comptait 23 min/itération (8 codage + 5 publication + 10 tour
     - `frontend/src/app/financeurs/[id]/page.module.css` — espacement des sections et du titre, listes de critères/pièces en lignes avec filet, espacement entre les paragraphes "Montant et période" (critères 1 et 2).
     - `frontend/src/app/financeurs/[id]/page.tsx` — classes `liste`/`ligneListe`/`ligneTexte` ajoutées aux éléments existants, aucun changement de contenu ni de structure de données (critères 1 et 2).
   - Déployé (frontend seul reconstruit) et vérifié depuis la machine (`curl localhost:8080/financeurs/fdva` pour les titres de section, `/health` et `/sante` sur 8080 et 8081, tous 200). Version 6 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
-  - Commité et poussé : _hash à noter après le commit_.
+  - Commité et poussé : `7d6e3a0`.
 
 ## Itération 7 (stabilisation, reportée faute de temps — voir « Capacité ») : Ce qui sera montré au pitch tient sans accroc
 
