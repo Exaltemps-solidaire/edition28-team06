@@ -23,6 +23,12 @@ test("Démo : le cas passant", async ({ page }) => {
     await expect(page.getByRole("link", { name: "Site officiel" })).toBeVisible();
   });
 
+  await test.step("Je modifie le montant de la fiche financeur", async () => {
+    const montant = page.getByLabel("Montant");
+    await montant.fill("10 000 €");
+    await expect(montant).toHaveValue("10 000 €");
+  });
+
   await test.step("Je retourne au tableau de bord puis j'ouvre le suivi des dossiers", async () => {
     await page.getByRole("link", { name: "Tableau de bord" }).click();
     await page.getByRole("link", { name: "Suivi des dossiers" }).click();

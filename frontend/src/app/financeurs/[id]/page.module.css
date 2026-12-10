@@ -98,3 +98,98 @@
   line-height: 16px;
   color: var(--text-secondary);
 }
+
+.champEdition {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-1);
+  margin-bottom: var(--espace-3);
+}
+
+.libelleChamp {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+.input,
+.inputListe,
+.nomInput {
+  border: 1px solid var(--border-ui);
+  border-radius: var(--rayon-sm);
+  padding: var(--espace-2) var(--espace-3);
+  font-size: 14px;
+  font-family: var(--font-texte);
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  transition: border-color var(--transition-ui);
+}
+
+.input:focus-visible,
+.inputListe:focus-visible,
+.nomInput:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 1px;
+}
+
+.nomInput {
+  font-family: var(--font-titres);
+  font-size: 24px;
+  font-weight: 500;
+  padding: var(--espace-2);
+  max-width: 100%;
+}
+
+.inputListe {
+  flex: 1;
+}
+
+.ligneListeEdition {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  padding: var(--espace-2) 0;
+  border-bottom: 1px solid var(--border-layout);
+}
+
+.ligneListeEdition:last-child {
+  border-bottom: none;
+}
+
+.ajoutLigne {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  margin-top: var(--espace-3);
+}
+
+.boutonAjouter,
+.boutonSupprimer {
+  border: 1px solid var(--border-ui);
+  border-radius: var(--rayon-sm);
+  padding: var(--espace-2) var(--espace-3);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition-ui);
+}
+
+.boutonAjouter {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-text-on);
+}
+
+.boutonAjouter:hover {
+  background: var(--primary-hover);
+}
+
+.boutonSupprimer {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.boutonSupprimer:hover {
+  background: var(--bg-hover);
+}

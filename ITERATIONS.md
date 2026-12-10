@@ -270,7 +270,20 @@ Le budget initial comptait 23 min/itération (8 codage + 5 publication + 10 tour
 - **Fichiers prévus** : `frontend/src/lib/financeurs.ts` (fonction de bornage des étoiles si pas déjà exposée), `frontend/src/lib/financeurs.test.ts`, `frontend/src/app/financeurs/[id]/page.tsx` (composant client, état local, inputs, ajout/suppression de ligne), `frontend/src/app/financeurs/[id]/page.module.css` (style des inputs et des lignes éditables).
 - **Tests unitaires prévus** : 1 à 2, sur le bornage des étoiles à l'édition.
 - **Étapes ajoutées à la démo** : aucune (même raison qu'en itération 7).
-- **Bilan** : _à remplir en fin d'itération_.
+- **Bilan** :
+  - Temps restant : le développeur a confirmé avoir le temps sans donner de minutage précis (« Tu as le temps, fais le »).
+  - Codage réel : 4 minutes (budget 10 minutes, alarme stricte à 8 minutes) — pas de dépassement, pas de question posée au développeur.
+  - Critères d'acceptation : les 3 satisfaits — champs texte (nom, montant, fenêtre, site web) éditables avec mise à jour immédiate ; étoiles éditables via un input numérique `min=0 max=5` dont le rendu passe toujours par `renduEtoiles`, qui borne déjà en interne (0 à 5) ; listes critères/pièces éditables avec ajout (garde-fou : texte vide ignoré) et suppression (y compris jusqu'à liste vide, sans erreur).
+  - **Écart au plan** : le 2e critère disait « vérifié par un test unitaire », et le plan prévoyait 1 à 2 tests sur le bornage des étoiles. En lisant `frontend/src/lib/financeurs.ts`, `renduEtoiles` borne déjà `score` en interne (`Math.min(5, Math.max(0, Math.round(score)))`), et ce bornage est déjà couvert par les tests de l'itération 3. Ajouter un nouveau test aurait dupliqué une couverture existante sans tester du code nouveau : aucun test supplémentaire écrit, `npm test` reste à 10 tests (2 fichiers), tous passants. La garantie du critère repose sur les tests déjà en place, pas sur du code ajouté ici.
+  - **Écart au plan** : la ligne « Étapes ajoutées à la démo : aucune » n'a pas été suivie, comme à l'itération 7 — une étape d'édition (modification du champ Montant) a été ajoutée à `e2e/demo.spec.ts` pour démontrer la fonctionnalité, cohérent avec le choix fait en itération 7.
+  - Rien bloqué ni refusé par le harnais : `npm test` (10/10), `npm run lint`, `npm run build` et `./scripts/verifier-deployabilite.sh` (aucune borne) tous au vert au premier passage.
+  - **Modifications** :
+    - `frontend/src/app/financeurs/[id]/FicheFinanceurEditable.tsx` (nouveau) — composant client `"use client"` avec état local (`useState`) pour tous les champs du financeur, gestion générique de la mise à jour d'un champ, ajout/suppression pour critères et pièces ; sert les 3 critères.
+    - `frontend/src/app/financeurs/[id]/page.tsx` — reste un composant serveur asynchrone (conserve `generateStaticParams` et `params: Promise<{id}>`) ; délègue tout l'affichage éditable à `FicheFinanceurEditable`, ne garde en direct que le lien retour, le cas « introuvable » et la mention de vérification.
+    - `frontend/src/app/financeurs/[id]/page.module.css` — nouvelles classes pour les champs et listes éditables (`.input`, `.inputListe`, `.nomInput`, `.champEdition`, `.libelleChamp`, `.ligneListeEdition`, `.ajoutLigne`, `.boutonAjouter`, `.boutonSupprimer`), cohérentes avec les tokens posés en itération 5.
+    - `e2e/demo.spec.ts` — étape d'édition du champ Montant ajoutée (hors DoD).
+  - Déployé (frontend seul reconstruit) et vérifié depuis la machine : `/` et `/health` répondent, `/financeurs/fdva` affiche des champs `inputListe` (listes éditables). Démo Playwright rejouée contre `localhost:8080` : passante. Version 8 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
+  - Commité et poussé : _hash à renseigner après le commit_.
 
 ## Itération 9 (stabilisation, reportée faute de temps — voir « Capacité ») : Ce qui sera montré au pitch tient sans accroc
 
