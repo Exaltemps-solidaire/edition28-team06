@@ -255,7 +255,7 @@ Le budget initial comptait 23 min/itération (8 codage + 5 publication + 10 tour
     - `frontend/src/app/suivi/page.module.css` — style des `<select>` en cellule pleine colorée, label de champ (critères 1 et 2).
     - `e2e/demo.spec.ts` — étape de lecture corrigée, étape d'édition ajoutée (hors DoD).
   - Déployé (frontend seul reconstruit) et vérifié depuis la machine (`curl localhost:8080/suivi` pour les `<select>` rendus, `/health` et `/sante` sur 8080 et 8081, tous 200). Démo Playwright rejouée contre `localhost:8080` : passante après correction. Version 7 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
-  - Commité et poussé : _hash à noter après le commit_.
+  - Commité et poussé : `acafc46`.
 
 ## Itération 8 : Éditer tous les champs de la fiche financeur
 
