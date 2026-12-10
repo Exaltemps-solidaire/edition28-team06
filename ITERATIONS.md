@@ -283,7 +283,7 @@ Le budget initial comptait 23 min/itération (8 codage + 5 publication + 10 tour
     - `frontend/src/app/financeurs/[id]/page.module.css` — nouvelles classes pour les champs et listes éditables (`.input`, `.inputListe`, `.nomInput`, `.champEdition`, `.libelleChamp`, `.ligneListeEdition`, `.ajoutLigne`, `.boutonAjouter`, `.boutonSupprimer`), cohérentes avec les tokens posés en itération 5.
     - `e2e/demo.spec.ts` — étape d'édition du champ Montant ajoutée (hors DoD).
   - Déployé (frontend seul reconstruit) et vérifié depuis la machine : `/` et `/health` répondent, `/financeurs/fdva` affiche des champs `inputListe` (listes éditables). Démo Playwright rejouée contre `localhost:8080` : passante. Version 8 signalée à PM Lab avec succès (`moteur_avance: false`, enregistrée).
-  - Commité et poussé : _hash à renseigner après le commit_.
+  - Commité et poussé : `9b9b24e`.
 
 ## Itération 9 (stabilisation, reportée faute de temps — voir « Capacité ») : Ce qui sera montré au pitch tient sans accroc
 
